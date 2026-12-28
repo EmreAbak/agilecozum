@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Müşteri Davranışı Segmentasyonu - Agile Çözüm</title>
+    <meta name="description"
+        content="Veri analitiği ile müşteri davranışlarını anlama ve segmentlere ayırarak pazarlama stratejilerini optimize etme. Müşteri sadakatinde artış ve pazarlama ROI iyileştirmesi sağlayan vaka çalışmamızı keşfedin.">
+    <meta name="keywords"
+        content="müşteri segmentasyonu, veri analitiği, customer segmentation, pazarlama, müşteri analizi, davranışsal analiz, agile çözüm">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
+    <style>
+        #page-blog-post {
+            background-color: var(--bg-primary);
+        }
+
+        /* Hero Section Styling */
+        .post-hero-mega {
+            background: linear-gradient(135deg, #1E3A8A 0%, var(--primary-blue) 50%, var(--neon-cyan) 100%) !important;
+            background-attachment: fixed;
+            position: relative;
+            padding: 6rem 0;
+            color: white;
+            overflow: hidden;
+        }
+
+        .post-hero-mega::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(34, 211, 238, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .post-hero-mega .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .post-hero-layout {
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .post-hero-text span {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .post-hero-text span.tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+        }
+
+        .post-hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .post-hero-text p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-top: 1.5rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: rgba(255, 255, 255, 0.95) !important;
+            display: block !important;
+        }
+
+        .post-hero-visual {
+            display: none;
+        }
+
+        .post-hero-visual img {
+            display: none;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 2rem 0;
+            background: var(--bg-secondary);
+        }
+
+        .breadcrumb ol {
+            list-style: none;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb li::after {
+            content: '/';
+            margin-left: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb li:last-child::after {
+            content: '';
+        }
+
+        /* Content Section */
+        .post-content-premium {
+            padding: 5rem 0;
+        }
+
+        .post-content-premium .section-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .post-content-premium h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 3rem 0 1.5rem 0;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .post-content-premium h2 i {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+        }
+
+        .post-content-premium p {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .post-content-premium ul {
+            list-style: none;
+            margin: 1.5rem 0 2rem 0;
+        }
+
+        .post-content-premium ul li {
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .post-content-premium ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--neon-cyan);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .post-content-premium .inline-image {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .post-content-premium .inline-image img {
+            max-width: 100%;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .post-content-premium figcaption {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Metrics/Stats Grid */
+        .post-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            padding: 3rem;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+        }
+
+        .metric-item {
+            text-align: center;
+        }
+
+        .metric-item h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-item p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Solutions Grid */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .solution-card {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--primary-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .solution-card h4 {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .solution-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+
+
+        /* Related Posts */
+        .related-posts {
+            padding: 5rem 0;
+            background: var(--bg-secondary);
+            margin-top: 3rem;
+        }
+
+        .related-posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .related-post-card {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .related-post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .related-post-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .related-post-card-content {
+            padding: 2rem;
+        }
+
+        .related-post-card span {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .related-post-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .related-post-card a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .related-post-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero text color for blog posts */
+        .post-hero-mega.hero-mega h1 {
+            color: white !important;
+        }
+
+        .post-hero-mega.hero-mega p {
+            color: white !important;
+        }
+
+        .post-hero-mega.hero-mega span {
+            color: white !important;
+        }
+
+        @media (max-width: 768px) {
+            .post-hero-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .post-hero-text h1 {
+                font-size: 1.8rem;
+            }
+
+            .post-content-premium {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "uthu6wx154");
+    </script>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLSBRKS3DK"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-VLSBRKS3DK');
+    </script>
+</head>
+
+<body id="page-blog-post">
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="logogündüz.png" alt="Agile Çözüm Logo" id="site-logo">
+                    <div class="logo-text-group">
+                        <span class="logo-text">AGILE ÇÖZÜM</span>
+                        <span class="logo-subtext">Danışmanlık ve Eğitim</span>
+                    </div>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Hizmetlerimiz <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="kreatif-dijital.html">Dijital Tasarım & Marka Yönetimi</a>
+                        <a href="veri-yapay-zeka.html">Yapay Zeka ve Veri Analizi</a>
+                        <a href="surec-operasyonel.html">Operasyonel Mükemmellik</a>
+                    </div>
+                </li>
+                <li><a href="egitim.html">Eğitimler</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                <li><a href="blog.html">Vaka Çalışmaları</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+            <div class="header-actions">
+                <div class="language-switcher">
+                    <a href="#" class="lang-btn active" data-lang="tr" onclick="localStorage.setItem('preferredLanguage', 'tr');">TR</a>
+                    <span class="lang-divider">|</span>
+                    <a href="en/blog-musteri-segmentasyonu.html" class="lang-btn" data-lang="en" onclick="localStorage.setItem('preferredLanguage', 'en');">EN</a>
+                </div>
+                <button id="theme-toggle" class="theme-toggle-button" aria-label="Temayı Değiştir">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-toggle" aria-label="Menüyü Aç">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-mega hero-small">
+            <div class="hero-bg-decoration">
+                <div class="waves-container">
+                    <svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28"
+                        preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="wave-gradient-edu" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:var(--primary-blue);stop-opacity:0.1" />
+                                <stop offset="100%" style="stop-color:var(--neon-blue);stop-opacity:0.05" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
+                            fill="url(#wave-gradient-edu)" opacity="0.5">
+                            <animate attributeName="d" dur="8s" repeatCount="indefinite" values="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z;
+                                        M-160 44c30 0 58-22 88-22s 58 22 88 22 58-22 88-22 58 22 88 22 v44h-352z;
+                                        M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                        </path>
+                    </svg>
+                </div>
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="gradient-orb"></div>
+            </div>
+            <div class="container">
+                <div class="hero-mega-content">
+                    <span class="tag fade-in-up">VERİ ANALİTİĞİ</span>
+                    <h1 class="fade-in-up">Müşteri Davranışı <br><span class="highlight">Segmentasyonu</span></h1>
+                    <p class="fade-in-up delay-1">Tek tip pazarlamadan kişiselleştirilmiş stratejilere: Veri analitiği
+                        ile müşteri segmentleri oluşturarak pazarlama etkinliğini artırma hikayemiz.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Breadcrumb -->
+        <section class="breadcrumb">
+            <div class="container">
+                <ol>
+                    <li><a href="index.html">Anasayfa</a></li>
+                    <li><a href="blog.html">Vaka Çalışmaları</a></li>
+                    <li>Müşteri Segmentasyonu</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Content Section -->
+        <section class="post-content-premium">
+            <div class="container">
+                <div class="section-content">
+                    <!-- Problem Overview -->
+                    <div>
+                        <h2><i class="fas fa-bullseye"></i>Problerin Özeti</h2>
+                        <p>E-ticaret ve perakende sektöründe faaliyet gösteren bir şirket, geniş müşteri tabanına rağmen
+                            pazarlama kampanyalarında düşük dönüşüm oranları yaşıyordu. Tüm müşterilere aynı mesajların
+                            gönderilmesi ve kişiselleştirme eksikliği, pazarlama bütçesinin verimsiz kullanılmasına
+                            neden oluyordu.</p>
+                        <p>Müşteri davranışları analiz edilmediği için hangi ürünlerin hangi müşteri gruplarına hitap
+                            ettiği bilinmiyordu. Cross-selling ve up-selling fırsatları değerlendirilemiyor, müşteri
+                            sadakati düşük kalıyordu. Şirket, müşterilerini daha iyi tanımak ve her segmente özel
+                            yaklaşımlar geliştirmek istiyordu.</p>
+                    </div>
+
+                    <!-- Analysis Section -->
+                    <div>
+                        <h2><i class="fas fa-search"></i>Veri Analizi ve Segmentasyon Süreci</h2>
+                        <p>Projede kapsamlı bir müşteri veri analizi gerçekleştirildi. Satın alma geçmişi, demografik
+                            bilgiler, davranışsal veriler ve müşteri etkileşim verileri detaylı olarak incelendi.</p>
+
+                        <ul>
+                            <li>Son 3 yıllık müşteri işlem verilerinin toplanması ve temizlenmesi</li>
+                            <li>RFM (Recency, Frequency, Monetary) analizi yapılması</li>
+                            <li>Müşteri yaşam boyu değeri (CLV) hesaplamaları</li>
+                            <li>K-Means clustering algoritması ile segmentasyon</li>
+                            <li>Her segment için karakteristik özelliklerin belirlenmesi</li>
+                            <li>Segmentlere özel pazarlama stratejilerinin tasarlanması</li>
+                        </ul>
+
+                        <figure class="inline-image">
+                            <img src="yapay-zeka-veri-analizi/ornek/musteri-segmentasyon.jpg"
+                                alt="Müşteri Segmentasyon Analizi">
+                            <figcaption>Temsil edici bir görseldir.</figcaption>
+                        </figure>
+
+                        <!-- Metrics -->
+                        <div class="post-metrics">
+                            <div class="metric-item">
+                                <h3>6 Segment</h3>
+                                <p>Tanımlanan Müşteri Grubu</p>
+                            </div>
+                            <div class="metric-item">
+                                <h3>%45</h3>
+                                <p>Pazarlama ROI Artışı</p>
+                            </div>
+                            <div class="metric-item">
+                                <h3>%35</h3>
+                                <p>Müşteri Sadakati Yükselişi</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Solutions Section -->
+                    <div>
+                        <h2><i class="fas fa-cogs"></i>Segmentasyon ve Strateji Geliştirme</h2>
+                        <p>Analiz sonucunda 6 farklı müşteri segmenti belirlendi ve her biri için özel stratejiler
+                            geliştirildi:</p>
+
+                        <div class="solutions-grid">
+                            <div class="solution-card">
+                                <h4><i class="fas fa-crown"></i>VIP Müşteriler</h4>
+                                <p>Yüksek harcama yapan sadık müşteriler. Özel indirimler, erken erişim, kişisel
+                                    danışmanlık ve premium hizmetler sunuldu.</p>
+                            </div>
+                            <div class="solution-card">
+                                <h4><i class="fas fa-star"></i>Potansiyelli Müşteriler</h4>
+                                <p>Orta düzey harcama yapan, büyüme potansiyeli yüksek müşteriler. Upselling
+                                    stratejileri ve özel kampanyalar ile VIP segmentine taşındılar.</p>
+                            </div>
+                            <div class="solution-card">
+                                <h4><i class="fas fa-user-friends"></i>Düzenli Alışveriş Yapanlar</h4>
+                                <p>Sık alışveriş yapan ancak düşük ortalama sepet değeri olan müşteriler. Cross-selling
+                                    teknikleri ile sepet değeri artırıldı.</p>
+                            </div>
+                            <div class="solution-card">
+                                <h4><i class="fas fa-exclamation-triangle"></i>Kayıp Riski Taşıyanlar</h4>
+                                <p>Uzun süredir alışveriş yapmayan müşteriler. Win-back kampanyaları ve özel tekliflerle
+                                    geri kazanıldılar.</p>
+                            </div>
+                            <div class="solution-card">
+                                <h4><i class="fas fa-user-plus"></i>Yeni Müşteriler</h4>
+                                <p>İlk alışverişini yeni yapmış müşteriler. Hoş geldin kampanyaları ve onboarding
+                                    süreçleri ile sadık müşteriye dönüştürüldüler.</p>
+                            </div>
+                            <div class="solution-card">
+                                <h4><i class="fas fa-chart-line"></i>Fırsat Müşterileri</h4>
+                                <p>Düzensiz alışveriş yapan müşteriler. Kişiselleştirilmiş ürün önerileri ve
+                                    hatırlatmalar ile aktivasyon sağlandı.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div>
+                        <h2><i class="fas fa-award"></i>Elde Edilen Sonuçlar ve Kazanımlar</h2>
+
+                        <ul>
+                            <li>Her bir müşteri grubuna özel kampanyalar geliştirildi</li>
+                            <li>Her bir müşteri segmentine özel aksiyon planları yapıldı</li>
+                            <li>Kayıp riski taşıyan müşteriler için strateji geliştirildi</li>
+                            <li>Fiyatlanmalar ve numune çalışmaları segmetasyonlara göre değiştirildi</li>
+
+                        </ul>
+
+                        <p style="margin-top: 2rem;"><strong>Daha fazla bilgi için</strong> <a
+                                href="veri-yapay-zeka.html" style="color: var(--primary-blue); font-weight: 600;">Yapay
+                                Zeka ve Veri Analizi</a> hizmet
+                            sayfamızı ziyaret edebilirsiniz.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="contact-cta" style="margin-top: 0;">
+            <div class="container text-center">
+                <h2>Müşterilerinizi Daha İyi Tanımak ve Pazarlama Etkinliğinizi Artırmak İster Misiniz?</h2>
+                <p>Veri analitiği ve segmentasyon çözümlerimizle müşteri davranışlarınızı anlayın ve kişiselleştirilmiş
+                    stratejiler geliştirin.</p>
+                <a href="iletisim.html" class="btn btn-mega-primary" style="margin-top: 20px;">
+                    <i class="fas fa-paper-plane"></i> Hemen İletişime Geçin
+                </a>
+            </div>
+        </section>
+
+        <!-- Related Posts -->
+        <section class="related-posts">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h2 style="font-size: 2rem; font-weight: 700;">Diğer Başarı Hikayelerimiz</h2>
+                </div>
+                <div class="related-posts-grid">
+                    <div class="related-post-card">
+                        <img src="yapay-zeka-veri-analizi/ornek/veri-ambari-bi.jpg" alt="Veri Ambarı BI">
+                        <div class="related-post-card-content">
+                            <span>İŞ ZEKASI</span>
+                            <h3>Veri Ambarı ve İş Zekası Modernizasyonu</h3>
+                            <a href="blog-veri-ambari.html">Detaylı İnceleme <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="related-post-card">
+                        <img src="operasyonel-mukemmellik/ornek/talep-tahmin-analizi.png" alt="Talep Tahmini">
+                        <div class="related-post-card-content">
+                            <span>TAHMİN ANALİZİ</span>
+                            <h3>Talep Tahmini ile Envanter Yönetimini İyileştirme</h3>
+                            <a href="blog-talep-tahmini.html">Detaylı İnceleme <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="nb-footer">
+        <div class="container">
+            <p>&copy; 2025 Agile Çözüm. Tüm Hakları Saklıdır.</p>
+            <div class="nb-social-links">
+                <a href="https://www.linkedin.com/in/agile-%C3%A7%C3%B6z%C3%BCm/" aria-label="LinkedIn" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/agilecozum/" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <link rel="stylesheet" href="chatbot.css">
+    <script src="theme-toggle.js"></script>
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+
+</html>

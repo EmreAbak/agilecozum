@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martindale & Wyzenbeek Aşınma Testleri Eğitimi - Agile Çözüm</title>
+    <meta name="description"
+        content="Martindale ve Wyzenbeek aşınma testlerinin prensiplerini ve sonuçlarının doğru yorumlanmasını öğrenin.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --kurumsal-mavi: #1e40af;
+            --kurumsal-mavi-light: #3b82f6;
+            --neon-mavi: #00d4ff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            background: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-main);
+        }
+
+        .egitim-main-section {
+            background: #ffffff;
+            padding: 4rem 0 6rem;
+        }
+
+        .egitim-content-grid {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 2.5rem;
+            position: relative;
+        }
+
+        .content-card {
+            background: white;
+            padding: 3.5rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.06);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+        }
+
+        .egitim-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(37, 99, 235, 0.08);
+        }
+
+        .meta-pill {
+            background: #ffffff;
+            color: #475569;
+            padding: 0.6rem 1.2rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(37, 99, 235, 0.1);
+        }
+
+        .meta-pill i {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .meta-pill.status-completed {
+            background: #ecfdf5;
+            color: #6B7280;
+            border-color: #d1fae5;
+        }
+
+        .meta-pill.status-upcoming {
+            background: #fff7ed;
+            color: #d97706;
+            border-color: #ffedd5;
+        }
+
+        .meta-pill.status-free {
+            background: rgba(0, 212, 255, 0.08);
+            color: #00d4ff;
+            border-color: rgba(0, 212, 255, 0.2);
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+            font-weight: 800;
+        }
+
+        .meta-pill.status-discount {
+            background: rgba(255, 0, 170, 0.08);
+            color: #ff00aa;
+            border-color: rgba(255, 0, 170, 0.2);
+            text-shadow: 0 0 15px rgba(255, 0, 170, 0.3);
+            box-shadow: 0 0 10px rgba(255, 0, 170, 0.2);
+            font-weight: 800;
+            animation: sparklePulse 2s infinite alternate;
+        }
+
+        @keyframes sparklePulse {
+            0% {
+                text-shadow: 0 0 8px rgba(255, 0, 170, 0.4);
+                box-shadow: 0 0 10px rgba(255, 0, 170, 0.15);
+            }
+
+            100% {
+                text-shadow: 0 0 15px rgba(255, 0, 170, 0.6);
+                box-shadow: 0 0 18px rgba(255, 0, 170, 0.25);
+            }
+        }
+
+        .egitim-metin-alani {
+            color: #334155;
+            line-height: 1.8;
+            font-size: 1.15rem;
+        }
+
+        .egitim-metin-alani p {
+            margin-bottom: 1.5rem;
+        }
+
+        .egitim-metin-alani ul {
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+            list-style-type: disc;
+        }
+
+        .egitim-metin-alani li {
+            margin-bottom: 0.8rem;
+        }
+
+        .egitim-metin-alani li::marker {
+            color: var(--kurumsal-mavi);
+        }
+
+        .egitim-metin-alani h2 {
+            color: var(--kurumsal-mavi);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .egitim-metin-alani h4 {
+            color: #1e293b;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-card {
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.06);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+            position: sticky;
+            top: 120px;
+        }
+
+        .sidebar-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-card h3 i {
+            color: var(--kurumsal-mavi);
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 2.5rem;
+        }
+
+        .info-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(37, 99, 235, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #475569;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list li i {
+            color: #3b82f6;
+            width: 24px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .btn-register {
+            background: #2563eb;
+            color: white;
+            padding: 1.25rem;
+            border-radius: 12px;
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-register:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        html[data-theme="dark"] .sidebar-card {
+            background: #020617;
+        }
+
+        html[data-theme="dark"] .sidebar-card h3,
+        html[data-theme="dark"] .sidebar-card .info-list li,
+        html[data-theme="dark"] .sidebar-card h4,
+        html[data-theme="dark"] .sidebar-card p {
+            color: #F9FAFB !important;
+        }
+
+        html[data-theme="dark"] .sidebar-card i {
+            color: #38BDF8 !important;
+        }
+
+        html[data-theme="dark"] .btn-register {
+            background: #00d4ff;
+            color: #020617;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+        }
+
+        html[data-theme="dark"] .btn-register:hover {
+            background: #5ee7ff;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.8);
+        }
+
+        .back-to-all {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem 2rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .btn-back:hover {
+            background: #ffffff;
+            border-color: #cbd5e1;
+            color: #334155;
+            transform: translateX(-5px);
+        }
+
+        @media (max-width: 992px) {
+            .egitim-content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-card {
+                position: static;
+                margin-top: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-card {
+                padding: 2rem;
+            }
+        }
+
+        /* === DARK MODE === */
+        html[data-theme="dark"] body {
+            background: #0F172A;
+            color: #E2E8F0;
+        }
+
+        html[data-theme="dark"] .egitim-main-section {
+            background: #0F172A;
+        }
+
+        html[data-theme="dark"] .content-card,
+        html[data-theme="dark"] .sidebar-card {
+            background: #1E293B;
+            border-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        html[data-theme="dark"] .sidebar-card h3 {
+            color: #F1F5F9;
+        }
+
+        html[data-theme="dark"] .egitim-meta-row {
+            border-bottom-color: rgba(255, 255, 255, 0.08);
+        }
+
+        html[data-theme="dark"] .meta-pill {
+            background: rgba(255, 255, 255, 0.06);
+            color: #CBD5E1;
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        html[data-theme="dark"] .meta-pill.status-free {
+            background: #ffffff !important;
+            color: #00d4ff !important;
+            border-color: #ffffff;
+            text-shadow: none;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        html[data-theme="dark"] .meta-pill.status-discount {
+            background: #ffffff !important;
+            color: #ff00aa !important;
+            border-color: #ffffff;
+            text-shadow: none;
+            box-shadow: 0 0 15px rgba(255, 0, 170, 0.1);
+        }
+
+        html[data-theme="dark"] .meta-pill.status-upcoming {
+            background: #ffffff !important;
+            color: #D97706 !important;
+            border-color: #ffffff;
+            text-shadow: none;
+        }
+
+        html[data-theme="dark"] .meta-pill.status-completed {
+            background: #ffffff !important;
+            color: #4B5563 !important;
+            border-color: #ffffff;
+            text-shadow: none;
+        }
+
+        html[data-theme="dark"] .egitim-metin-alani {
+            color: #CBD5E1;
+        }
+
+        html[data-theme="dark"] .egitim-metin-alani h2 {
+            color: #60A5FA;
+        }
+
+        html[data-theme="dark"] .egitim-metin-alani h4 {
+            color: #E2E8F0;
+        }
+
+        html[data-theme="dark"] .back-to-all {
+            border-top-color: rgba(255, 255, 255, 0.08);
+        }
+
+        html[data-theme="dark"] .btn-back {
+            border-color: rgba(255, 255, 255, 0.15);
+            color: #94A3B8;
+        }
+
+        html[data-theme="dark"] .btn-back:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #E2E8F0;
+        }
+    </style>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "uthu6wx154");
+    </script>
+</head>
+
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="logogündüz.png" alt="Agile Çözüm Logo" id="site-logo">
+                    <div class="logo-text-group">
+                        <span class="logo-text">AGILE ÇÖZÜM</span>
+                        <span class="logo-subtext">Danışmanlık ve Eğitim</span>
+                    </div>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Hizmetlerimiz <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="kreatif-dijital.html">Dijital Tasarım & Marka Yönetimi</a>
+                        <a href="veri-yapay-zeka.html">Yapay Zeka ve Veri Analizi</a>
+                        <a href="surec-operasyonel.html">Operasyonel Mükemmellik</a>
+                    </div>
+                </li>
+                <li><a href="egitim.html" class="active">Eğitimler</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                <li><a href="blog.html">Vaka Çalışmaları</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+            <div class="header-actions">
+                <button id="theme-toggle" class="theme-toggle-button" aria-label="Temayı Değiştir">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-toggle" aria-label="Menüyü Aç">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- MEGA HERO SECTION -->
+        <section id="hero" class="hero-mega hero-small">
+            <div class="hero-bg-decoration">
+                <div class="waves-container">
+                    <svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28"
+                        preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="wave-gradient-edu" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:var(--primary-blue);stop-opacity:0.1" />
+                                <stop offset="100%" style="stop-color:var(--neon-blue);stop-opacity:0.05" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
+                            fill="url(#wave-gradient-edu)" opacity="0.5">
+                            <animate attributeName="d" dur="8s" repeatCount="indefinite"
+                                values="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z; M-160 44c30 0 58-22 88-22s 58 22 88 22 58-22 88-22 58 22 88 22 v44h-352z; M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                        </path>
+                    </svg>
+                </div>
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="gradient-orb"></div>
+            </div>
+            <div class="container">
+                <div class="hero-mega-content">
+                    <h1 class="fade-in-up">Martindale & Wyzenbeek Aşınma Testleri Eğitimi</h1>
+                    <p class="fade-in-up delay-1">Döşemelik Kumaşlarda Abrasyon Dayanımı ve Test Yöntemleri</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="egitim-main-section">
+            <div class="container">
+                <div class="egitim-content-grid">
+                    <div class="main-column">
+                        <article class="content-card">
+                            <div class="egitim-meta-row">
+                                <div class="meta-pill">
+                                    <i class="fas fa-clock"></i> 3 Saat (2 Kur)
+                                </div>
+                                <div class="meta-pill">
+                                    <i class="fas fa-calendar-alt"></i> 04-05 Nisan 2026
+                                </div>
+                                <div class="meta-pill status-completed"><i class="fas fa-check-circle"></i> TAMAMLANDI</div>
+                            </div>
+
+                            <div class="egitim-metin-alani">
+                                <h2>Eğitim Hakkında</h2>
+                                <p>Tekstil sektöründe özellikle döşemelik kumaşların performans değerlendirmesinde en
+                                    önemli testlerden biri abrasyon (aşınma) testleridir. Kumaşın kullanım sırasında
+                                    sürtünmeye karşı ne kadar dayanıklı olduğunu belirlemek için farklı test yöntemleri
+                                    kullanılmaktadır.</p>
+                                <p>Bu eğitimde sektörün en yaygın kullanılan iki yöntemi olan Martindale (ISO 12947) ve
+                                    Wyzenbeek (ASTM D4157) aşınma testleri detaylı şekilde ele alınacaktır.</p>
+                                <p>Bu eğitim özellikle tekstil mühendisleri, kalite kontrol uzmanları, AR-GE ekipleri,
+                                    satış ekipleri ve teknik personeller için hazırlanmıştır.</p>
+
+                                <h2>Eğitim Kazanımları</h2>
+                                <ul>
+                                    <li>Abrasyon testlerinin mantığını ve kullanım amacını anlayacak</li>
+                                    <li>Martindale ve Wyzenbeek test yöntemlerinin çalışma prensiplerini öğrenecek</li>
+                                    <li>İki test yöntemi arasındaki farkları yorumlayabilecek</li>
+                                    <li>Test sonuçlarını doğru okuyup değerlendirebilecek</li>
+                                    <li>Kumaş performansı ile test sonuçları arasındaki ilişkiyi anlayabilecek</li>
+                                </ul>
+
+                                <h2>Eğitim İçeriği</h2>
+                                <h4>1. Abrasyon (Aşınma) Nedir?</h4>
+                                <ul>
+                                    <li>Kumaşlarda aşınma mekanizması</li>
+                                    <li>Kullanım sırasında oluşan sürtünme etkileri</li>
+                                    <li>Kumaş dayanımını etkileyen faktörler</li>
+                                    <li>İplik yapısı, kumaş konstrüksiyonu ve finisajın aşınma üzerindeki etkisi</li>
+                                </ul>
+                                <h4>2. Tekstilde Abrasyon Testlerinin Önemi</h4>
+                                <ul>
+                                    <li>Performans kumaşlarında aşınma dayanımı</li>
+                                    <li>Döşemelik kumaşlarda test gereklilikleri</li>
+                                    <li>Uluslararası test standartları</li>
+                                    <li>Müşteri beklentileri ve performans sınıflandırmaları</li>
+                                </ul>
+                                <h4>3. Martindale Test Yöntemi (ISO 12947)</h4>
+                                <ul>
+                                    <li>Martindale test cihazının çalışma prensibi</li>
+                                    <li>Lissajous hareketi (figure-8 hareketi)</li>
+                                    <li>Test parametreleri (yük, basınç, abradant vb.)</li>
+                                    <li>Numune hazırlama ve yerleştirme</li>
+                                    <li>Test süreci ve kontrol aralıkları</li>
+                                    <li>Test sonuçlarının yorumlanması</li>
+                                </ul>
+                                <h4>4. Wyzenbeek Test Yöntemi (ASTM D4157)</h4>
+                                <ul>
+                                    <li>Wyzenbeek test cihazı ve çalışma prensibi</li>
+                                    <li>Osilasyonlu sürtünme hareketi</li>
+                                    <li>Testte kullanılan abradant materyaller</li>
+                                    <li>Warp ve weft yönlerinin testteki rolü</li>
+                                    <li>Double rub kavramı</li>
+                                    <li>Test sonuçlarının değerlendirilmesi</li>
+                                </ul>
+                                <h4>5. Martindale ve Wyzenbeek Testlerinin Karşılaştırılması</h4>
+                                <ul>
+                                    <li>Test mekaniklerinin farkları</li>
+                                    <li>Avrupa ve Amerika test yaklaşımları</li>
+                                    <li>Sonuçların yorumlanmasındaki farklılıklar</li>
+                                    <li>Test sonuçlarının doğrudan karşılaştırılmasının zorlukları</li>
+                                </ul>
+                                <h4>6. Test Sonuçlarının Doğru Yorumlanması</h4>
+                                <ul>
+                                    <li>Rub ve cycle kavramları</li>
+                                    <li>Endpoint (test bitiş kriteri)</li>
+                                    <li>Raporlama yöntemleri</li>
+                                    <li>En düşük değer / ortalama değer tartışması</li>
+                                    <li>Kumaş performansı ile test sonuçlarının ilişkilendirilmesi</li>
+                                </ul>
+
+
+                            </div>
+
+                            <div class="back-to-all">
+                                <a href="egitim.html" class="btn-back">
+                                    <i class="fas fa-arrow-left"></i> Tüm Eğitimlere Dön
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <aside class="sidebar-column">
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-graduation-cap"></i> Eğitim Bilgileri</h3>
+                            <ul class="info-list">
+                                <li><i class="fas fa-user-tie"></i> Agile Çözüm Uzmanları</li>
+                                <li><i class="fas fa-certificate"></i> Katılım Sertifikalı</li>
+                                <li><i class="fas fa-language"></i> Türkçe</li>
+                                <li><i class="fas fa-laptop"></i> Online</li>
+                            </ul>
+
+                            <div style="margin-top: 2rem;">
+                                <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: #1e293b;">Eğitim Tamamlandı</h4>
+                                <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 1.5rem;">Bu eğitim daha önce gerçekleştirilmiştir. Tekrarı için talep oluşturabilirsiniz.</p>
+                                <a href="iletisim.html?hizmet=egitim&egitim=Martindale ve Wyzenbeek Aşınma Testleri Eğitimi" class="btn-register">TALEP OLUŞTUR</a>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer style="background-color: var(--footer-bg); padding: 3rem 0; text-align: center; color: var(--footer-text);">
+        <p>&copy; 2025 Agile Çözüm. Tüm Hakları Saklıdır.</p>
+        <div style="margin-top: 1.5rem;">
+            <a href="https://www.linkedin.com/in/agile-%C3%A7%C3%B6z%C3%BCm/" target="_blank"
+                style="color: inherit; margin: 0 15px; font-size: 1.5rem;"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.instagram.com/agilecozum/" target="_blank"
+                style="color: inherit; margin: 0 15px; font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+    <script src="theme-toggle.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimum Management of Operational Capacity with Norm Staffing Analysis - Agile Çözüm</title>
+    <meta name="description"
+        content="A norm staffing analysis approach that systematically measures actual workload and capacity needs in production support and control processes.">
+    <meta name="keywords" content="norm staffing, process optimization, capacity management, case study, agile çözüm">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=3">
+    <style>
+        #page-blog-post {
+            background-color: var(--bg-primary);
+        }
+
+        /* Hero Section Styling */
+        .post-hero-mega {
+            background: linear-gradient(135deg, #1E3A8A 0%, var(--primary-blue) 50%, var(--neon-cyan) 100%) !important;
+            background-attachment: fixed;
+            position: relative;
+            padding: 6rem 0;
+            color: white;
+            overflow: hidden;
+        }
+
+        .post-hero-mega::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(34, 211, 238, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .post-hero-mega .container {
+            position: relative;
+            z-index: 10;
+        }
+
+        .post-hero-layout {
+            text-align: center;
+            max-width: 950px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .post-hero-text span {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .post-hero-text span.tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-mega-content h1 {
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+            letter-spacing: -1.5px;
+        }
+
+        .hero-mega-content p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            line-height: 1.6;
+            margin-top: 1.5rem;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--text-secondary);
+        }
+
+        .post-hero-visual {
+            display: none;
+        }
+
+        .post-hero-visual img {
+            display: none;
+        }
+
+        .post-hero-visual img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 2rem 0;
+            background: var(--bg-secondary);
+        }
+
+        .breadcrumb ol {
+            list-style: none;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb li::after {
+            content: '/';
+            margin-left: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb li:last-child::after {
+            content: '';
+        }
+
+        /* Content Section */
+        .post-content-premium {
+            padding: 5rem 0;
+        }
+
+        .post-content-premium .section-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .post-content-premium h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 3rem 0 1.5rem 0;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .post-content-premium h2 i {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+        }
+
+        .post-content-premium p {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .post-content-premium ul {
+            list-style: none;
+            margin: 1.5rem 0 2rem 0;
+        }
+
+        .post-content-premium ul li {
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .post-content-premium ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--neon-cyan);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .post-content-premium .inline-image {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .post-content-premium .inline-image img {
+            max-width: 100%;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .post-content-premium figcaption {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Metrics/Stats Grid */
+        .post-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            padding: 3rem;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+        }
+
+        .metric-item {
+            text-align: center;
+        }
+
+        .metric-item h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-item p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Solutions Grid */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .solution-card {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--primary-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .solution-card h4 {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .solution-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+
+
+        /* Related Posts */
+        .related-posts {
+            padding: 5rem 0;
+            background: var(--bg-secondary);
+            margin-top: 3rem;
+        }
+
+        .related-posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .related-post-card {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .related-post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .related-post-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .related-post-card-content {
+            padding: 2rem;
+        }
+
+        .related-post-card span {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .related-post-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .related-post-card a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .related-post-card a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .post-hero-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .post-hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .post-content-premium {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "uthu6wx154");
+    </script>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLSBRKS3DK"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-VLSBRKS3DK');
+    </script>
+</head>
+
+<body id="page-blog-post">
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="../logogündüz.png" alt="Agile Çözüm Logo" id="site-logo">
+                    <div class="logo-text-group">
+                        <span class="logo-text">AGILE ÇÖZÜM</span>
+                        <span class="logo-subtext">Consulting & Training</span>
+                    </div>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="kreatif-dijital.html">Digital Design & Brand Management</a>
+                        <a href="veri-yapay-zeka.html">AI & Data Analytics</a>
+                        <a href="surec-operasyonel.html">Operational Excellence</a>
+                    </div>
+                </li>
+                <li><a href="egitim.html">Trainings</a></li>
+                <li><a href="hakkimizda.html">About Us</a></li>
+                <li><a href="blog.html">Case Studies</a></li>
+                <li><a href="iletisim.html">Contact</a></li>
+            </ul>
+            <div class="header-actions">
+                <div class="language-switcher">
+                    <a href="../blog-norm-kadro.html" class="lang-btn" data-lang="tr" onclick="localStorage.setItem('preferredLanguage', 'tr');">TR</a>
+                    <span class="lang-divider">|</span>
+                    <a href="#" class="lang-btn active" data-lang="en" onclick="localStorage.setItem('preferredLanguage', 'en');">EN</a>
+                </div>
+                <button id="theme-toggle" class="theme-toggle-button" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-toggle" aria-label="Open Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-mega hero-small">
+            <div class="hero-bg-decoration">
+                <div class="waves-container">
+                    <svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28"
+                        preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="wave-gradient-blog-norm-kadro" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:var(--primary-blue);stop-opacity:0.15" />
+                                <stop offset="100%" style="stop-color:var(--neon-cyan);stop-opacity:0.1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
+                            fill="url(#wave-gradient-blog-norm-kadro)" opacity="0.6">
+                            <animate attributeName="d" dur="8s" repeatCount="indefinite" values="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z;
+                                        M-160 44c30 0 58-22 88-22s 58 22 88 22 58-22 88-22 58 22 88 22 v44h-352z;
+                                        M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                            </animate>
+                        </path>
+                    </svg>
+                </div>
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="gradient-orb"></div>
+            </div>
+            <div class="container">
+                <div class="hero-mega-content">
+                    <span class="tag fade-in-up">Process Optimization</span>
+                    <h1 class="fade-in-up delay-1">Optimum Management of <br><span class="highlight">Personnel with Norm Staffing Analysis</span></h1>
+                    <p class="fade-in-up delay-2">A strategic engineering solution designed based on measurable workload, time, and output metrics instead of intuitive judgments.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Breadcrumb -->
+        <section class="breadcrumb">
+            <div class="container">
+                <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="blog.html">Case Studies</a></li>
+                    <li>Optimum Management of Operational Capacity with Norm Staffing Analysis</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Content Section -->
+        <section class="post-content-premium">
+            <div class="container">
+                <div class="section-content">
+                    <!-- Problemin Tanımı -->
+                    <div>
+                        <h2><i class="fas fa-bullseye"></i>Problem Definition</h2>
+                        <p>In production support and control processes, the number of staff is often determined according to habits or past practices, and the actual workload and capacity needs are not systematically measured. This situation creates;</p>
+                        <ul>
+                            <li>Excessive or insufficient staff usage,</li>
+                            <li>Unbalanced workload distribution,</li>
+                            <li>Hidden overtime need,</li>
+                            <li>Operational inefficiency</li>
+                        </ul>
+                        <p>Therefore, determining norm staffing is not merely a human resources issue; it is a strategic engineering problem with direct impacts on cost, capacity, and service level.</p>
+                    </div>
+
+                    <!-- Neden Analiz Yapıldı? -->
+                    <div>
+                        <h2><i class="fas fa-search"></i>Why Was the Analysis Conducted?</h2>
+                        <p>Norm staffing needs are not an area that can be accurately determined by eye. Therefore, the analysis was designed based on measurable workload, time, and output metrics instead of intuitive judgments.
+                        </p>
+                        <p>In this context:</p>
+                        <ul>
+                            <li>The monthly maximum needed meter to be controlled was defined,</li>
+                            <li>Working day and shift durations were standardized,</li>
+                            <li>Hourly control capacity per person was measured,</li>
+                            <li>Over / under staffing scenarios were created with variance analyses.</li>
+                        </ul>
+                        <p>Thanks to this approach, the norm staffing need was removed from being open to interpretation and made numerical, trackable, and manageable.</p>
+                    </div>
+
+                    <!-- Uygulanan Yöntem -->
+                    <div>
+                        <h2><i class="fas fa-cogs"></i>Applied Method</h2>
+                        <p>In the analysis process conducted by the expert team:</p>
+                        <ul>
+                            <li>The maximum meter to be controlled according to months was estimated,</li>
+                            <li>Working day and daily effective working time were defined,</li>
+                            <li>Employee-based hourly control capacities (A, B, C, D, E, F) were measured,</li>
+                            <li>Staffing scenarios of 4, 5, and 6 people were simulated,</li>
+                            <li>The capacity-need variance was calculated for each scenario.</li>
+                        </ul>
+                        <p>All calculations were shown in the Norm Staffing Analysis report.</p>
+                    </div>
+
+                    <!-- Grafik Dashboard Section -->
+                    <div class="inline-image">
+                        <figure>
+                            <img src="../operasyonel-mukemmellik/ornek/norm-kadro.jpg" alt="Norm Staffing Analysis Dashboard">
+                            <figcaption>Norm Staffing Analysis Report</figcaption>
+                        </figure>
+                    </div>
+
+                    <div>
+                        <h2><i class="fas fa-image"></i>Norm Staffing Analysis Graphs</h2>
+                        <p>Via the "Norm Staffing Analysis" screen developed on an Excel basis;</p>
+                        <ul>
+                            <li>Monthly maximum need,</li>
+                            <li>Staffing scenarios (4-5-6 people),</li>
+                            <li>Variance analyses,</li>
+                            <li>Employee performance-based scenarios</li>
+                        </ul>
+                        <p>have been made trackable together.</p>
+                    </div>
+
+                    <!-- Elde Edilen Bulgular -->
+                    <div>
+                        <h2><i class="fas fa-chart-bar"></i>Findings</h2>
+                        <p>Analysis outputs revealed the following critical results:</p>
+                        <ul>
+                            <li>A systematic excess capacity occurred in a staff of 6 people,</li>
+                            <li>A capacity gap occurred in certain months in a staff of 4 people,</li>
+                            <li>The staff of 5 people was the closest structure to optimal balance in many months,</li>
+                            <li>It was determined that individual performance differences significantly affect total capacity.</li>
+                        </ul>
+                        <p>These findings show that staffing needs should be managed not as a fixed but as a dynamic structure based on workload and performance.</p>
+                    </div>
+
+                    <!-- Simulation Metrics -->
+                    <div class="post-metrics">
+                        <div class="metric-item">
+                            <h3>4 – 5 – 6</h3>
+                            <p>Staff Simulation</p>
+                        </div>
+                        <div class="metric-item">
+                            <h3>A – F</h3>
+                            <p>Performance Variance</p>
+                        </div>
+                    </div>
+
+                    <!-- Kazanımlar -->
+                    <div>
+                        <h2><i class="fas fa-trophy"></i>Importance of the Study and Achievements</h2>
+                        <p>With this study:</p>
+                        <ul>
+                            <li>The norm staffing need was defined analytically for the first time.</li>
+                            <li>Hidden costs caused by over or under staffing have become visible.</li>
+                            <li>Monthly and periodic staffing planning has become possible.</li>
+                            <li>The effect of performance differences on capacity became clear.</li>
+                            <li>Operational decisions were made data-driven.</li>
+                        </ul>
+                        <p style="margin-top: 2rem;"><strong>For more information, you can visit our</strong> <a
+                                href="surec-operasyonel.html"
+                                style="color: var(--primary-blue); font-weight: 600;">Operational Excellence</a> service page.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="contact-cta" style="margin-top: 0;">
+            <div class="container text-center">
+                <h2>Manage Your Operational Capacity Optimally</h2>
+                <p>Reduce costs and increase efficiency with accurate staffing planning.</p>
+                <a href="iletisim.html" class="btn btn-mega-primary" style="margin-top: 20px;">
+                    <i class="fas fa-paper-plane"></i> Contact Us Now
+                </a>
+            </div>
+        </section>
+
+        <!-- Related Posts -->
+        <section class="related-posts">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h2 style="font-size: 2rem; font-weight: 700;">Other Success Stories</h2>
+                </div>
+                <div class="related-posts-grid">
+                    <div class="related-post-card">
+                        <img src="../operasyonel-mukemmellik/ornek/calisan-ozel-beceri-matrisi.png" alt="HUMAN RESOURCES">
+                        <div class="related-post-card-content">
+                            <span>HUMAN RESOURCES</span>
+                            <h3>Employee Competency Matrix and HR Planning</h3>
+                            <a href="blog-yetkinlik-matrisi.html">Detailed Review <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="related-post-card">
+                        <img src="../operasyonel-mukemmellik/ornek/zaman-etudu.png" alt="EFFICIENCY ANALYSIS">
+                        <div class="related-post-card-content">
+                            <span>EFFICIENCY ANALYSIS</span>
+                            <h3>Making Processes Measurable with Time Study</h3>
+                            <a href="blog-zaman-etudu.html">Detailed Review <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="related-post-card">
+                        <img src="../operasyonel-mukemmellik/ornek/makine-performans-olcumu.png" alt="EFFICIENCY">
+                        <div class="related-post-card-content">
+                            <span>EFFICIENCY</span>
+                            <h3>Capacity Management with Machine Performance Measurement</h3>
+                            <a href="blog-makine-performans.html">Detailed Review <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="nb-footer">
+        <div class="container">
+            <p>&copy; 2025 Agile Çözüm. All Rights Reserved.</p>
+            <div class="nb-social-links">
+                <a href="https://www.linkedin.com/in/agile-%C3%A7%C3%B6z%C3%BCm/" aria-label="LinkedIn" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/agilecozum/" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <link rel="stylesheet" href="../chatbot.css">
+    <script src="../theme-toggle.js"></script>
+    <script src="../script.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+
+</html>

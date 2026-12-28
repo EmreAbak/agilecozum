@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Packaging Design - Agile Çözüm</title>
+    <meta name="description"
+        content="Premium packaging and visual design project offering a luxury consumption experience designed for a luxury chocolate brand.">
+    <meta name="keywords"
+        content="packaging design, luxury chocolate, premium design, packaging, graphic design, brand management">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=3">
+    <style>
+        #page-blog-post {
+            background-color: var(--bg-primary);
+        }
+
+        .post-hero-mega {
+            background: linear-gradient(135deg, #3E2723 0%, #5D4037 50%, #795548 100%) !important;
+            background-attachment: fixed;
+            position: relative;
+            padding: 6rem 0;
+            color: white;
+            overflow: hidden;
+        }
+
+        .post-hero-mega::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(197, 160, 40, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .post-hero-mega .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-mega-content {
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .post-hero-text span.tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-mega-content h1 {
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 2rem;
+            color: #ffffff;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-mega-content p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            line-height: 1.6;
+            margin-top: 1.5rem;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .breadcrumb {
+            padding: 2rem 0;
+            background: var(--bg-secondary);
+        }
+
+        .breadcrumb ol {
+            list-style: none;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb li::after {
+            content: '/';
+            margin-left: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb li:last-child::after {
+            content: '';
+        }
+
+        .post-content-premium {
+            padding: 5rem 0;
+        }
+
+        .post-content-premium .section-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .post-content-premium h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 3rem 0 1.5rem 0;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .post-content-premium h2 i {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+        }
+
+        .post-content-premium p {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .post-content-premium ul {
+            list-style: none;
+            margin: 1.5rem 0 2rem 0;
+        }
+
+        .post-content-premium ul li {
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .post-content-premium ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--neon-cyan);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .post-content-premium .inline-image {
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .post-content-premium .inline-image img {
+            max-width: 100%;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .post-content-premium figcaption {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .post-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            padding: 3rem;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+        }
+
+        .metric-item {
+            text-align: center;
+        }
+
+        .metric-item h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-item p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-mega-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .post-content-premium {
+                padding: 3rem 0;
+            }
+        }
+
+        .related-posts {
+            padding: 5rem 0;
+            background: var(--bg-secondary);
+            margin-top: 3rem;
+        }
+
+        .related-posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .related-post-card {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .related-post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .related-post-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .related-post-card-content {
+            padding: 2rem;
+        }
+
+        .related-post-card span {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .related-post-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .related-post-card a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .related-post-card a:hover {
+            text-decoration: underline;
+        }
+
+        .nb-footer {
+            background: var(--footer-bg);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--footer-text);
+        }
+
+        .nb-social-links {
+            margin-top: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+    </style>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "uthu6wx154");
+    </script>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLSBRKS3DK"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-VLSBRKS3DK');
+    </script>
+</head>
+
+<body id="page-blog-post">
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="../logogündüz.png" alt="Agile Çözüm Logo" id="site-logo">
+                    <div class="logo-text-group">
+                        <span class="logo-text">AGILE ÇÖZÜM</span>
+                        <span class="logo-subtext">Consulting & Training</span>
+                    </div>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="kreatif-dijital.html">Digital Design & Brand Management</a>
+                        <a href="veri-yapay-zeka.html">AI & Data Analytics</a>
+                        <a href="surec-operasyonel.html">Operational Excellence</a>
+                    </div>
+                </li>
+                <li><a href="egitim.html">Trainings</a></li>
+                <li><a href="hakkimizda.html">About Us</a></li>
+                <li><a href="blog.html">Case Studies</a></li>
+                <li><a href="iletisim.html">Contact</a></li>
+            </ul>
+            <div class="header-actions">
+                <div class="language-switcher">
+                    <a href="../blog-godiva-ambalaj.html" class="lang-btn" data-lang="tr" onclick="localStorage.setItem('preferredLanguage', 'tr');">TR</a>
+                    <span class="lang-divider">|</span>
+                    <a href="#" class="lang-btn active" data-lang="en" onclick="localStorage.setItem('preferredLanguage', 'en');">EN</a>
+                </div>
+                <button id="theme-toggle" class="theme-toggle-button" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-toggle" aria-label="Open Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-mega hero-small">
+            <div class="hero-bg-decoration">
+                <div class="waves-container">
+                    <svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28"
+                        preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="wave-gradient-edu" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:var(--primary-blue);stop-opacity:0.1" />
+                                <stop offset="100%" style="stop-color:var(--neon-blue);stop-opacity:0.05" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
+                            fill="url(#wave-gradient-edu)" opacity="0.5">
+                            <animate attributeName="d" dur="8s" repeatCount="indefinite" values="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z;
+                                        M-160 44c30 0 58-22 88-22s 58 22 88 22 58-22 88-22 58 22 88 22 v44h-352z;
+                                        M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                        </path>
+                    </svg>
+                </div>
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="gradient-orb"></div>
+            </div>
+            <div class="container">
+                <div class="hero-mega-content">
+                    <span class="tag fade-in-up">PACKAGING DESIGN</span>
+                    <h1 class="fade-in-up">Premium <br><span class="highlight">Chocolate Packaging</span></h1>
+                    <p class="fade-in-up delay-1">A special packaging project that brings together luxury and taste, blending the brand's deep-rooted heritage with modern design lines.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="breadcrumb">
+            <div class="container">
+                <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="blog.html">Case Studies</a></li>
+                    <li>Premium Packaging Design</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="post-content-premium">
+            <div class="container">
+                <div class="section-content">
+                    <h2><i class="fas fa-bullseye"></i> Project Goal</h2>
+                    <p>To reinforce the brand's leading position in the premium chocolate segment, to make the consumer feel the luxury perception of the product through packaging, and to ensure it becomes the first choice in gifting culture.</p>
+
+                    <figure class="inline-image">
+                        <img src="../grafik-tasarim/calismalar/godiva-urun-ambalaji.jpg" alt="Premium Packaging">
+                        <figcaption>Premium chocolate packaging design</figcaption>
+                    </figure>
+
+                    <h2><i class="fas fa-crown"></i> Luxury Design Language</h2>
+                    <p>We visualized the brand's "perfect chocolate" promise with the elegance of gold foil, the depth of dark brown tones, and the nobility of minimal typography. We used special paper and printing techniques to enhance the tactile experience.</p>
+
+                    <h2><i class="fas fa-palette"></i> Design Elements</h2>
+                    <ul>
+                        <li>Gold foil logo and detail applications</li>
+                        <li>Emboss printing techniques</li>
+                        <li>Selection of premium textured paper</li>
+                        <li>Sophisticated color palette (Gold & Dark Chocolate)</li>
+                        <li>Elegant box shape suitable for the gift concept</li>
+                        <li>Use of elegant and readable serif fonts</li>
+                    </ul>
+
+
+                    <h2><i class="fas fa-trophy"></i> Achievements</h2>
+                    <ul>
+                        <li><strong>Premium Positioning:</strong> Luxury consumption perception was strengthened</li>
+                        <li><strong>Sensory Experience:</strong> A sense of quality was created in the consumer through the texture of the packaging</li>
+
+                        <li><strong>Brand Heritage:</strong> The brand's deep-rooted history was presented with a modern language</li>
+
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-cta">
+            <div class="container text-center">
+                <h2>Turn Your Product into Art</h2>
+                <p>Contact our expert team for premium packaging designs that reflect the value of your products and arouse desire in consumers.</p>
+                <a href="iletisim.html" class="btn btn-mega-primary" style="margin-top: 20px;">
+                    <i class="fas fa-paper-plane"></i> Contact Us Now
+                </a>
+            </div>
+        </section>
+
+        <section class="related-posts">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h2 style="font-size: 2rem; font-weight: 700;">Other Success Stories</h2>
+                </div>
+                <div class="related-posts-grid">
+                    <div class="related-post-card">
+                        <img src="../grafik-tasarim/calismalar/brabus-post-telefon-kabi-post.jpg"
+                            alt="Social Media Design">
+                        <div class="related-post-card-content">
+                            <span>SOCIAL MEDIA</span>
+                            <h3>Luxury Brand Social Media Design</h3>
+                            <a href="blog-brabus-sosyal-medya.html">Detailed Review <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="nb-footer">
+        <div class="container">
+            <p>&copy; 2025 Agile Çözüm. All Rights Reserved.</p>
+            <div class="nb-social-links">
+                <a href="https://www.linkedin.com/in/agile-%C3%A7%C3%B6z%C3%BCm/" aria-label="LinkedIn" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/agilecozum/" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <link rel="stylesheet" href="../chatbot.css">
+    <script src="../theme-toggle.js"></script>
+    <script src="../script.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+
+</html>

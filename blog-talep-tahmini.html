@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talep Tahmini ve Kapasite Yönetiminin Analitik Olarak Yapılandırılması - Agile Çözüm</title>
+    <meta name="description"
+        content="Talep tahmini ve kapasite yönetimi ile üretim planlama sapmalarını minimize edin, operasyonel verimliliği ve müşteri hizmet seviyesini artırın.">
+    <meta name="keywords"
+        content="talep tahmini, kapasite yönetimi, üretim planlama, stok yönetimi, operasyonel verimlilik, agile çözüm">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
+    <style>
+        #page-blog-post {
+            background-color: var(--bg-primary);
+        }
+
+        /* Hero Section Styling */
+        .post-hero-mega {
+            position: relative;
+            padding: 6rem 0;
+            overflow: hidden;
+            background: var(--hero-bg);
+            /* Use theme-aware background by default */
+        }
+
+        /* Use dark gradient ONLY in dark mode */
+        html[data-theme="dark"] .post-hero-mega {
+            background: linear-gradient(135deg, #1E3A8A 0%, var(--primary-blue) 50%, #0F172A 100%) !important;
+        }
+
+        .post-hero-mega::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(34, 211, 238, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .post-hero-mega .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .post-hero-layout {
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-mega-content>span {
+            display: inline-block;
+            background: rgba(var(--color-primary-rgb), 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+        }
+
+        html[data-theme="dark"] .hero-mega-content>span {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .hero-mega-content span.tag {
+            display: inline-block;
+            background: rgba(var(--color-primary-rgb), 0.15);
+            color: var(--primary-blue);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+        }
+
+        html[data-theme="dark"] .hero-mega-content span.tag {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .hero-mega-content h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        html[data-theme="dark"] .hero-mega-content h1 {
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-mega-content p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-top: 1.5rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--text-secondary);
+            display: block !important;
+        }
+
+        html[data-theme="dark"] .hero-mega-content p {
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+
+        .post-hero-visual {
+            display: none;
+        }
+
+        .post-hero-visual img {
+            display: none;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 2rem 0;
+            background: var(--bg-secondary);
+        }
+
+        .breadcrumb ol {
+            list-style: none;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb li::after {
+            content: '/';
+            margin-left: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb li:last-child::after {
+            content: '';
+        }
+
+        /* Content Section */
+        .post-content-premium {
+            padding: 5rem 0;
+        }
+
+        .post-content-premium .section-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .post-content-premium h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 3rem 0 1.5rem 0;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .post-content-premium h2 i {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+        }
+
+        .post-content-premium p {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .post-content-premium ul {
+            list-style: none;
+            margin: 1.5rem 0 2rem 0;
+        }
+
+        .post-content-premium ul li {
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .post-content-premium ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--neon-cyan);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .post-content-premium .inline-image {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .post-content-premium .inline-image img {
+            max-width: 100%;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .post-content-premium figcaption {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Metrics/Stats Grid */
+        .post-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            padding: 3rem;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+        }
+
+        .metric-item {
+            text-align: center;
+        }
+
+        .metric-item h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-item p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Solutions Grid */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .solution-card {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--primary-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .solution-card h4 {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .solution-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+
+
+        /* Related Posts */
+        .related-posts {
+            padding: 5rem 0;
+            background: var(--bg-secondary);
+            margin-top: 3rem;
+        }
+
+        .related-posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .related-post-card {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .related-post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .related-post-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .related-post-card-content {
+            padding: 2rem;
+        }
+
+        .related-post-card span {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .related-post-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .related-post-card a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .related-post-card a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .hero-mega-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .post-content-premium {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "uthu6wx154");
+    </script>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLSBRKS3DK"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-VLSBRKS3DK');
+    </script>
+</head>
+
+<body id="page-blog-post">
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="logogündüz.png" alt="Agile Çözüm Logo" id="site-logo">
+                    <div class="logo-text-group">
+                        <span class="logo-text">AGILE ÇÖZÜM</span>
+                        <span class="logo-subtext">Danışmanlık ve Eğitim</span>
+                    </div>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Hizmetlerimiz <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="kreatif-dijital.html">Dijital Tasarım & Marka Yönetimi</a>
+                        <a href="veri-yapay-zeka.html">Yapay Zeka ve Veri Analizi</a>
+                        <a href="surec-operasyonel.html">Operasyonel Mükemmellik</a>
+                    </div>
+                </li>
+                <li><a href="egitim.html">Eğitimler</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                <li><a href="blog.html">Vaka Çalışmaları</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+            <div class="header-actions">
+                <div class="language-switcher">
+                    <a href="#" class="lang-btn active" data-lang="tr" onclick="localStorage.setItem('preferredLanguage', 'tr');">TR</a>
+                    <span class="lang-divider">|</span>
+                    <a href="en/blog-talep-tahmini.html" class="lang-btn" data-lang="en" onclick="localStorage.setItem('preferredLanguage', 'en');">EN</a>
+                </div>
+                <button id="theme-toggle" class="theme-toggle-button" aria-label="Temayı Değiştir">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-toggle" aria-label="Menüyü Aç">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-mega hero-small post-hero-mega">
+            <div class="hero-bg-decoration">
+                <div class="waves-container">
+                    <svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28"
+                        preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="wave-gradient-blog-talep-tahmini" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:var(--primary-blue);stop-opacity:0.1" />
+                                <stop offset="100%" style="stop-color:var(--neon-blue);stop-opacity:0.05" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
+                            fill="url(#wave-gradient-blog-talep-tahmini)" opacity="0.5">
+                            <animate attributeName="d" dur="8s" repeatCount="indefinite" values="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z;
+                                        M-160 44c30 0 58-22 88-22s 58 22 88 22 58-22 88-22 58 22 88 22 v44h-352z;
+                                        M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                        </path>
+                    </svg>
+                </div>
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="gradient-orb"></div>
+            </div>
+            <div class="container">
+                <div class="hero-mega-content">
+                    <span class="tag fade-in-up">Operasyonel Mükemmellik</span>
+                    <h1 class="fade-in-up">Talep Tahmini ile<br><span class="highlight">Kapasite Yönetimi</span>
+                    </h1>
+                    <p class="fade-in-up delay-1">Sezgisel kanaatler yerine ölçülebilir sapma, doğruluk ve senaryo
+                        metrikleri üzerinden kurgulanan stratejik mühendislik çözümü.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Breadcrumb -->
+        <section class="breadcrumb">
+            <div class="container">
+                <ol>
+                    <li><a href="index.html">Anasayfa</a></li>
+                    <li><a href="blog.html">Vaka Çalışmaları</a></li>
+                    <li>Talep Tahmini ve Kapasite Yönetimi</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Content Section -->
+        <section class="post-content-premium">
+            <div class="container">
+                <div class="section-content">
+                    <!-- Problemin Tanımı -->
+                    <div>
+                        <h2><i class="fas fa-bullseye"></i>Problemin Tanımı</h2>
+                        <p>Talep tahmini süreçleri çoğu zaman geçmiş deneyime ve sezgisel değerlendirmelere dayalı
+                            yürütülmekte, bu da üretim, satın alma ve stok planlamasında ciddi sapmalara neden
+                            olmaktadır. Bu durum;</p>
+                        <ul>
+                            <li>Fazla üretim veya stok oluşumu,</li>
+                            <li>Stok yetersizliği ve termin riskleri,</li>
+                            <li>Kapasite planlamasında dengesizlik,</li>
+                            <li>Sermaye bağlanması ve maliyet artışı</li>
+                        </ul>
+                        <p>oluşturmaktadır. Bu nedenle talep tahmini yalnızca planlama faaliyeti değil; doğrudan
+                            operasyonel verimlilik, finansal performans ve müşteri hizmet seviyesi etkisi olan stratejik
+                            bir mühendislik problemidir.</p>
+                    </div>
+
+                    <!-- Neden Analiz Yapıldı? -->
+                    <div>
+                        <h2><i class="fas fa-search"></i>Neden Analiz Yapıldı?</h2>
+                        <p>Talep belirsizliği gözle yönetilebilen bir alan değildir. Bu nedenle analiz; sezgisel
+                            kanaatler yerine ölçülebilir sapma, doğruluk ve senaryo metrikleri üzerinden kurgulanmıştır.
+                        </p>
+                        <p>Bu kapsamda:</p>
+                        <ul>
+                            <li>Tahmin ve gerçekleşen değerler sistematik olarak karşılaştırılmış,</li>
+                            <li>Sapma miktarı (kg) ve sapma oranı (%) hesaplanmış,</li>
+                            <li>Hammadde bazlı belirsizlik profilleri çıkarılmış,</li>
+                            <li>Tahmin modeli performansı objektif olarak ölçülmüştür.</li>
+                        </ul>
+                        <p>Bu yaklaşım sayesinde tahmin süreci yoruma açık olmaktan çıkarılarak sayısal ve yönetilebilir
+                            hale getirilmiştir.</p>
+                    </div>
+
+                    <!-- Uygulanan Yöntem -->
+                    <div>
+                        <h2><i class="fas fa-vial"></i>Uygulanan Yöntem</h2>
+                        <p>Uzman ekip tarafından yürütülen analiz sürecinde:</p>
+                        <ul>
+                            <li>Hammadde kodu bazında 6 aylık tahmin ve gerçekleşen veriler toplanmış,</li>
+                            <li>Mutlak ve oransal sapmalar hesaplanmış,</li>
+                            <li>Sapma eğilimleri grafiksel olarak analiz edilmiş,</li>
+                            <li>Yüksek sapmalı kalemler için revize tahminler oluşturulmuştur.</li>
+                        </ul>
+                        <p>Sonuçlar Excelde yapılan Dashboard raporunda görselleştirilmiştir.</p>
+                    </div>
+
+                    <div class="inline-image">
+                        <figure>
+                            <img src="operasyonel-mukemmellik/ornek/talep-tahmin-analizi.png"
+                                alt="Talep Tahmini Analizi Dashboard">
+                            <figcaption>Talep Tahmini ve Kapasite Yönetimi Analiz Ekranı</figcaption>
+                        </figure>
+                    </div>
+
+                    <!-- Bulgular -->
+                    <div>
+                        <h2><i class="fas fa-chart-bar"></i>Elde Edilen Bulgular</h2>
+                        <p>Analiz çıktıları aşağıdaki kritik sonuçları ortaya koymuştur:</p>
+                        <ul>
+                            <li>Hammaddelerin büyük bir kısmını renk bazlı ihtiyacının tahmin edilebildiği,</li>
+                            <li>Firma tatillerinde veya üretimin az olduğu durumlarda eldeki veriler ile önden üretim
+                                yapılabilceği tespit edilmiştir.
+                            </li>
+                        </ul>
+                        <p>Bu bulgular, problemin münferit değil; yapısal bir tahmin ve planlama konusu olduğunu
+                            göstermektedir.</p>
+                    </div>
+
+                    <!-- Metrics -->
+                    <div class="post-metrics">
+                        <div class="metric-item">
+                            <h3>22 Ton</h3>
+                            <p>Önden Üretilebilecek Miktar</p>
+                        </div>
+                        <div class="metric-item">
+                            <h3>8 Ton</h3>
+                            <p>Fazla Üretilen Miktar</p>
+                        </div>
+                    </div>
+
+                    <!-- Kazanımlar -->
+                    <div>
+                        <h2><i class="fas fa-trophy"></i>Çalışmanın Önemi ve Kazanımlar</h2>
+                        <p>Bu çalışma ile birlikte:</p>
+                        <ul>
+                            <li>Tahmin doğruluğu ilk kez sistematik olarak ölçülmüştür.</li>
+                            <li>Hangi kalemlerin tahmin edilebildiği tespit edilmiştir.</li>
+                            <li>Önden üretim yaparak boş dönemler kara dönüştürülmüş verimlilik sağlanmıştır.</li>
+                            <li>Fazla üretilenler bir sonraki 6. Ayda tüketilmiştir.</li>
+                            <li>Stok ve termin riskleri düşürülmüştür.</li>
+                        </ul>
+                        <p>Talep tahmini yalnızca “ne satacağız” sorusu değil; ne kadar üreteceğiz, ne zaman üreteceğiz
+                            ve ne kadar bağlayacağız sorularının temelidir.</p>
+
+                        <p style="margin-top: 2rem;"><strong>Kapasitenizi optimize etmek için</strong> <a
+                                href="surec-operasyonel.html"
+                                style="color: var(--primary-blue); font-weight: 600;">Operasyonel Mükemmellik</a> hizmet
+                            sayfamızı ziyaret edebilirsiniz.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="contact-cta" style="margin-top: 0;">
+            <div class="container text-center">
+                <h2>Talep ve Kapasite Dengesi Kurun</h2>
+                <p>Veriye dayalı analizlerle planlama hatalarını minimize edin, verimliliği artırın.</p>
+                <a href="iletisim.html" class="btn btn-mega-primary" style="margin-top: 20px;">
+                    <i class="fas fa-paper-plane"></i> Teklif Alın
+                </a>
+            </div>
+        </section>
+
+        <!-- Related Posts -->
+        <section class="related-posts">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h2 style="font-size: 2rem; font-weight: 700;">Diğer Başarı Hikayelerimiz</h2>
+                </div>
+                <div class="related-posts-grid">
+                    <div class="related-post-card">
+                        <img src="operasyonel-mukemmellik/ornek/atil-depo-dashboard.png" alt="DEPO YÖNETİMİ">
+                        <div class="related-post-card-content">
+                            <span>DEPO YÖNETİMİ</span>
+                            <h3>Depo Analizi ile Lojistik Operasyonlarını Optimize Etme</h3>
+                            <a href="blog-depo-analizi.html">Detaylı İnceleme <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="related-post-card">
+                        <img src="operasyonel-mukemmellik/ornek/zaman-etudu.png" alt="VERİMLİLİK ANALİZİ">
+                        <div class="related-post-card-content">
+                            <span>VERİMLİLİK ANALİZİ</span>
+                            <h3>Zaman Etüdü ile Süreçlerin Ölçülebilir Hale Getirilmesi</h3>
+                            <a href="blog-zaman-etudu.html">Detaylı İnceleme <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="related-post-card">
+                        <img src="operasyonel-mukemmellik/ornek/is-akisi.png" alt="SÜREÇ YÖNETİMİ">
+                        <div class="related-post-card-content">
+                            <span>SÜREÇ YÖNETİMİ</span>
+                            <h3>İş Akışı Formları ile Süreç Standardizasyonu</h3>
+                            <a href="blog-is-akisi.html">Detaylı İnceleme <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="nb-footer">
+        <div class="container">
+            <p>&copy; 2025 Agile Çözüm. Tüm Hakları Saklıdır.</p>
+            <div class="nb-social-links">
+                <a href="https://www.linkedin.com/in/agile-%C3%A7%C3%B6z%C3%BCm/" aria-label="LinkedIn" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/agilecozum/" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <link rel="stylesheet" href="chatbot.css">
+    <script src="theme-toggle.js"></script>
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+
+</html>

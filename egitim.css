@@ -1,0 +1,430 @@
+/* ========================================================================== 
+   EĞİTİM SAYFASI STİLLERİ (egitim.css)
+   ========================================================================== */
+
+#service-hero-egitim {
+    background-image: url('operasyonel mükemmellik ve süreç optimizasyonu/üstbaşlıkoperasyonel.jpg');
+    /* Placeholder image */
+}
+
+.egitim-icerik-section {
+    padding: 6rem 0;
+    background-color: var(--bg-primary);
+}
+
+.egitim-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    /* Swapped and reduced sidebar width */
+    gap: 2.5rem;
+}
+
+/* Eğitim Listesi */
+.egitim-listesi {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.egitim-karti {
+    background: #ffffff;
+    border: 1px solid rgba(37, 99, 235, 0.12);
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.06);
+    border-radius: 16px;
+    display: flex;
+    align-items: stretch;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+}
+
+.egitim-karti:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(37, 99, 235, 0.12);
+    border-color: rgba(37, 99, 235, 0.25);
+}
+
+.egitim-tarih {
+    background-color: var(--kurumsal-mavi);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    text-align: center;
+    flex-shrink: 0;
+    min-width: 110px;
+}
+
+.egitim-tarih .gun {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.egitim-tarih .ay-yil {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.egitim-detay {
+    padding: 1.5rem 2rem;
+    flex-grow: 1;
+}
+
+.egitim-detay h3 {
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.egitim-detay p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.egitim-durum {
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+    border-left: 1px solid rgba(37, 99, 235, 0.08);
+    min-width: 160px;
+    /* Standardize width as requested */
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.egitim-durum span {
+    color: inherit;
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 4rem;
+}
+
+.page-link {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.page-link:hover,
+.page-link.active {
+    background: var(--kurumsal-mavi);
+    color: #fff;
+    border-color: var(--kurumsal-mavi);
+}
+
+/* Category Sidebar (Pivot) */
+.category-filter {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+}
+
+.category-item {
+    margin-bottom: 0.5rem;
+}
+
+/* Category Button & Status Button Styles */
+.category-btn,
+.status-btn {
+    width: 100%;
+    text-align: left;
+    padding: 0.8rem 1.2rem;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.category-btn:hover,
+.status-btn:hover {
+    background: rgba(37, 99, 235, 0.05);
+    /* Lighter blue tint */
+    color: var(--kurumsal-mavi);
+}
+
+/* Active State Styles */
+.status-btn.active,
+.category-btn.active {
+    background: #2563EB !important;
+    /* Force Blue background */
+    color: white !important;
+    border-color: #2563EB !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.status-btn.active .category-count,
+.category-btn.active .category-count {
+    background-color: white !important;
+    color: #2563EB !important;
+    border-color: white !important;
+}
+
+.category-count {
+    background: rgba(37, 99, 235, 0.08);
+    color: #1F6EEA;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1px solid rgba(37, 99, 235, 0.15);
+    transition: all 0.3s ease;
+}
+
+/* Gece modunda sayı balonları: beyaz arka plan okunmaz → koyu mavi yap */
+html[data-theme="dark"] .category-count {
+    background: #1F6EEA;
+    color: #ffffff;
+    border-color: #1F6EEA;
+}
+
+/* Sidebar */
+.egitim-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.sidebar-widget {
+    background: #ffffff;
+    border: 1px solid rgba(37, 99, 235, 0.1);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.04);
+}
+
+.sidebar-baslik {
+    font-size: 1rem;
+    color: var(--kurumsal-mavi);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-left: 0.5rem;
+    font-weight: 700;
+}
+
+.sidebar-section-header {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-tertiary);
+    margin-bottom: 0.75rem;
+    padding-left: 0.5rem;
+    margin-top: 1.5rem;
+    display: block;
+    font-weight: 600;
+}
+
+.sidebar-section-header:first-child {
+    margin-top: 0;
+}
+
+.sidebar-widget p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.sartlar-listesi {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 1rem;
+}
+
+.sartlar-listesi li {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.sartlar-listesi li::before {
+    content: '\2713';
+    /* Checkmark */
+    position: absolute;
+    left: 0;
+    color: var(--teal-aksan);
+    font-weight: 700;
+}
+
+
+/* Dark Mode for Sidebar */
+html[data-theme="dark"] .sidebar-baslik {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .sidebar-widget p,
+html[data-theme="dark"] .sartlar-listesi li {
+    color: var(--text-secondary);
+}
+
+/* Dark Mode for Cards & Sidebar Backgrounds */
+html[data-theme="dark"] .egitim-karti {
+    background: var(--card-bg);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="dark"] .egitim-karti:hover {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+html[data-theme="dark"] .egitim-durum {
+    border-left-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .sidebar-widget {
+    background: var(--card-bg);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="dark"] .category-count {
+    background: #1F6EEA;
+    color: #ffffff;
+    border-color: #1F6EEA;
+}
+
+/* Definitive Button Hover Fix - Global */
+a.btn-secondary:hover,
+button.btn-secondary:hover,
+.egitim-ana-metin .btn-secondary:hover {
+    background-color: var(--kurumsal-mavi) !important;
+    border-color: var(--kurumsal-mavi) !important;
+    color: #ffffff !important;
+}
+
+.btn-secondary:hover i {
+    color: #ffffff !important;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .egitim-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .egitim-icerik-section {
+        padding: 3rem 0;
+    }
+
+    .egitim-karti {
+        flex-direction: column;
+    }
+
+    .egitim-tarih {
+        border-bottom: 1px solid var(--card-border);
+        padding: 1.25rem;
+        min-width: auto;
+    }
+
+    .egitim-detay {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .egitim-durum {
+        border-left: none;
+        border-top: 1px solid var(--card-border);
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .egitim-icerik-section {
+        padding: 2.5rem 0;
+    }
+
+    .egitim-listesi {
+        gap: 1.5rem;
+    }
+
+    .egitim-tarih {
+        padding: 1rem;
+    }
+
+    .egitim-tarih .gun {
+        font-size: 2rem;
+    }
+
+    .egitim-tarih .ay-yil {
+        font-size: 0.8rem;
+    }
+
+    .egitim-detay {
+        padding: 1rem 1.25rem;
+    }
+
+    .egitim-detay h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .egitim-detay p {
+        font-size: 0.85rem;
+    }
+
+    .egitim-durum {
+        padding: 0.75rem;
+    }
+
+    .egitim-durum span {
+        font-size: 0.8rem;
+    }
+
+    .sidebar-widget {
+        padding: 1.5rem;
+    }
+
+    .sidebar-baslik {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+    }
+
+    .sidebar-widget p {
+        font-size: 0.85rem;
+    }
+
+    .sartlar-listesi li {
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+    }
+}

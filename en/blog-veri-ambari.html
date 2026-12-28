@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Warehouse and Business Intelligence Modernization - Agile Çözüm</title>
+    <meta name="description"
+        content="How was an instant tracking and strategic decision support infrastructure established with Power BI by gathering corporate data on a single platform? Discover our case study that provided an 80% reduction in reporting time.">
+    <meta name="keywords"
+        content="data warehouse, business intelligence, Power BI, data analysis, KPI tracking, agile çözüm">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=3">
+    <style>
+        #page-blog-post {
+            background-color: var(--bg-primary);
+        }
+
+        /* Hero Section Styling */
+        .post-hero-mega {
+            background: linear-gradient(135deg, #1E3A8A 0%, var(--primary-blue) 50%, var(--neon-cyan) 100%) !important;
+            background-attachment: fixed;
+            position: relative;
+            padding: 6rem 0;
+            color: white;
+            overflow: hidden;
+        }
+
+        .post-hero-mega::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(34, 211, 238, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .post-hero-mega .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .post-hero-layout {
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .post-hero-text span {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .post-hero-text span.tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+        }
+
+        .post-hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .post-hero-text p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-top: 1.5rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: rgba(255, 255, 255, 0.95) !important;
+            display: block !important;
+        }
+
+        .post-hero-visual {
+            display: none;
+        }
+
+        .post-hero-visual img {
+            display: none;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 2rem 0;
+            background: var(--bg-secondary);
+        }
+
+        .breadcrumb ol {
+            list-style: none;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb li::after {
+            content: '/';
+            margin-left: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb li:last-child::after {
+            content: '';
+        }
+
+        /* Content Section */
+        .post-content-premium {
+            padding: 5rem 0;
+        }
+
+        .post-content-premium .section-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .post-content-premium h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 3rem 0 1.5rem 0;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .post-content-premium h2 i {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+        }
+
+        .post-content-premium p {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .post-content-premium ul {
+            list-style: none;
+            margin: 1.5rem 0 2rem 0;
+        }
+
+        .post-content-premium ul li {
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .post-content-premium ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--neon-cyan);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .post-content-premium .inline-image {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .post-content-premium .inline-image img {
+            max-width: 100%;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .post-content-premium figcaption {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Metrics/Stats Grid */
+        .post-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            padding: 3rem;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+        }
+
+        .metric-item {
+            text-align: center;
+        }
+
+        .metric-item h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-item p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Solutions Grid */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .solution-card {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--primary-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .solution-card h4 {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .solution-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+
+
+        /* Related Posts */
+        .related-posts {
+            padding: 5rem 0;
+            background: var(--bg-secondary);
+            margin-top: 3rem;
+        }
+
+        .related-posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .related-post-card {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .related-post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .related-post-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .related-post-card-content {
+            padding: 2rem;
+        }
+
+        .related-post-card span {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .related-post-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .related-post-card a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .related-post-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero text color for blog posts */
+        .post-hero-mega.hero-mega h1 {
+            color: white !important;
+        }
+
+        .post-hero-mega.hero-mega p {
+            color: white !important;
+        }
+
+        .post-hero-mega.hero-mega span {
+            color: white !important;
+        }
+
+        @media (max-width: 768px) {
+            .post-hero-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .post-hero-text h1 {
+                font-size: 1.8rem;
+            }
+
+            .post-content-premium {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "uthu6wx154");
+    </script>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLSBRKS3DK"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-VLSBRKS3DK');
+    </script>
+</head>
+
+<body id="page-blog-post">
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="../logogündüz.png" alt="Agile Çözüm Logo" id="site-logo">
+                    <div class="logo-text-group">
+                        <span class="logo-text">AGILE ÇÖZÜM</span>
+                        <span class="logo-subtext">Consulting & Training</span>
+                    </div>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="kreatif-dijital.html">Digital Design & Brand Management</a>
+                        <a href="veri-yapay-zeka.html">AI & Data Analytics</a>
+                        <a href="surec-operasyonel.html">Operational Excellence</a>
+                    </div>
+                </li>
+                <li><a href="egitim.html">Trainings</a></li>
+                <li><a href="hakkimizda.html">About Us</a></li>
+                <li><a href="blog.html">Case Studies</a></li>
+                <li><a href="iletisim.html">Contact</a></li>
+            </ul>
+            <div class="header-actions">
+                <div class="language-switcher">
+                    <a href="../blog-veri-ambari.html" class="lang-btn" data-lang="tr" onclick="localStorage.setItem('preferredLanguage', 'tr');">TR</a>
+                    <span class="lang-divider">|</span>
+                    <a href="#" class="lang-btn active" data-lang="en" onclick="localStorage.setItem('preferredLanguage', 'en');">EN</a>
+                </div>
+                <button id="theme-toggle" class="theme-toggle-button" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-toggle" aria-label="Open Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-mega hero-small">
+            <div class="hero-bg-decoration">
+                <div class="waves-container">
+                    <svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28"
+                        preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="wave-gradient-edu" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:var(--primary-blue);stop-opacity:0.1" />
+                                <stop offset="100%" style="stop-color:var(--neon-blue);stop-opacity:0.05" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
+                            fill="url(#wave-gradient-edu)" opacity="0.5">
+                            <animate attributeName="d" dur="8s" repeatCount="indefinite" values="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z;
+                                        M-160 44c30 0 58-22 88-22s 58 22 88 22 58-22 88-22 58 22 88 22 v44h-352z;
+                                        M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                        </path>
+                    </svg>
+                </div>
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="gradient-orb"></div>
+            </div>
+            <div class="container">
+                <div class="hero-mega-content">
+                    <span class="tag fade-in-up">BUSINESS INTELLIGENCE</span>
+                    <h1 class="fade-in-up">Data Warehouse and <br><span class="highlight">Business Intelligence Modernization</span>
+                    </h1>
+                    <p class="fade-in-up delay-1">From scattered data sources to a powerful decision support system: How was a real-time business intelligence infrastructure established by gathering corporate data on a single platform?</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Breadcrumb -->
+        <section class="breadcrumb">
+            <div class="container">
+                <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="blog.html">Case Studies</a></li>
+                    <li>Data Warehouse and Business Intelligence</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Content Section -->
+        <section class="post-content-premium">
+            <div class="container">
+                <div class="section-content">
+                    <!-- Problem Overview -->
+                    <div>
+                        <h2><i class="fas fa-bullseye"></i>Problem Summary</h2>
+                        <p>A manufacturing company operating on a corporate scale could not effectively use its data assets scattered across different departments and systems. Manual reporting processes were both time-consuming and creating an error-prone structure. KPIs critical for management decisions could not be tracked up-to-date.</p>
+                        <p>Production, sales, finance, and logistics departments were each working with their own data sources, but a holistic view among these data could not be provided. As a result, strategic decisions were made slowly and opportunities were missed.</p>
+                    </div>
+
+                    <!-- Analysis Section -->
+                    <div>
+                        <h2><i class="fas fa-search"></i>Situation Analysis and Requirements</h2>
+                        <p>As a result of a detailed analysis process, the following basic needs were identified:</p>
+
+                        <ul>
+                            <li>Gathering all corporate data in a single center (Data Warehouse)</li>
+                            <li>Real-time or daily automatic data updates</li>
+                            <li>Visual and interactive reporting infrastructure with Power BI</li>
+                            <li>Department-based customized dashboards</li>
+                            <li>Access possibility from mobile devices</li>
+                            <li>Data security and authorization mechanisms</li>
+                        </ul>
+
+                        <figure class="inline-image">
+                            <img src="../yapay-zeka-veri-analizi/ornek/veri-ambari-bi.jpg" alt="Power BI Dashboard Example">
+                            <figcaption>It is a representative visual.</figcaption>
+                        </figure>
+
+                        <!-- Metrics -->
+                        <div class="post-metrics">
+                            <div class="metric-item">
+                                <h3>80%</h3>
+                                <p>Reduction in Reporting Time</p>
+                            </div>
+                            <div class="metric-item">
+                                <h3>100+</h3>
+                                <p>Active KPI Metrics</p>
+                            </div>
+                            <div class="metric-item">
+                                <h3>Real-Time</h3>
+                                <p>Data Tracking</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Solutions Section -->
+                    <div>
+                        <h2><i class="fas fa-cogs"></i>Implemented Solution and Methodology</h2>
+                        <p>We implemented the project with the following stages:</p>
+
+                        <div class="solutions-grid">
+                            <div class="solution-card">
+                                <h4><i class="fas fa-database"></i>Data Warehouse Setup</h4>
+                                <p>All corporate data was moved to a SQL Server-based data warehouse architecture. Data is updated regularly with ETL (Extract, Transform, Load) processes.</p>
+                            </div>
+                            <div class="solution-card">
+                                <h4><i class="fas fa-chart-line"></i>Power BI Integration</h4>
+                                <p>Department-based customized dashboards were designed with Power BI connected to the data warehouse. Detailed analyses were provided with interactive visuals and drill-down features.</p>
+                            </div>
+                            <div class="solution-card">
+                                <h4><i class="fas fa-sync-alt"></i>Automatic Reporting</h4>
+                                <p>Daily, weekly, and monthly automatic report generation was provided. An automatic warning system is activated when there is a deviation in critical KPIs.</p>
+                            </div>
+                            <div class="solution-card">
+                                <h4><i class="fas fa-mobile-alt"></i>Mobile Access</h4>
+                                <p>With the Power BI Mobile application, managers can access instant data from anywhere and speed up their decisions.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div>
+                        <h2><i class="fas fa-award"></i>Results and Achievements</h2>
+
+                        <ul>
+                            <li>Manual reporting processes were completely automated</li>
+                            <li>An 80% reduction in reporting time was achieved</li>
+                            <li>All departments gained access to real-time data</li>
+                            <li>Strategic decisions became data-driven</li>
+                            <li>Operational performance increased by 35% with KPI tracking</li>
+                            <li>A data-oriented corporate culture was created</li>
+                            <li>Transparency and accountability increased in business processes</li>
+                        </ul>
+
+                        <p style="margin-top: 2rem;"><strong>For more information, you can visit our</strong> <a
+                                href="veri-yapay-zeka.html" style="color: var(--primary-blue); font-weight: 600;">AI and Data Analytics</a> service page.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="contact-cta" style="margin-top: 0;">
+            <div class="container text-center">
+                <h2>Would You Like to Establish a Data Warehouse and Business Intelligence Infrastructure in Your Institution?</h2>
+                <p>Consult with our experts to transform your data into a strategic asset and establish a real-time decision support system.</p>
+                <a href="iletisim.html" class="btn btn-mega-primary" style="margin-top: 20px;">
+                    <i class="fas fa-paper-plane"></i> Contact Us Now
+                </a>
+            </div>
+        </section>
+
+        <!-- Related Posts -->
+        <section class="related-posts">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h2 style="font-size: 2rem; font-weight: 700;">Other Success Stories</h2>
+                </div>
+                <div class="related-posts-grid">
+
+                    <div class="related-post-card">
+                        <img src="../yapay-zeka-veri-analizi/ornek/musteri-segmentasyon.jpg" alt="Customer Segmentation">
+                        <div class="related-post-card-content">
+                            <span>DATA ANALYTICS</span>
+                            <h3>Customer Behavior Segmentation</h3>
+                            <a href="blog-musteri-segmentasyonu.html">Detailed Review <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="related-post-card">
+                        <img src="../operasyonel-mukemmellik/ornek/a3-problem-cozme.jpg" alt="A3 Problem Solving">
+                        <div class="related-post-card-content">
+                            <span>STRATEGIC SOLUTION</span>
+                            <h3>Quality Management in Production with A3 Problem Solving</h3>
+                            <a href="blog-post-1.html">Detailed Review <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="nb-footer">
+        <div class="container">
+            <p>&copy; 2025 Agile Çözüm. All Rights Reserved.</p>
+            <div class="nb-social-links">
+                <a href="https://www.linkedin.com/in/agile-%C3%A7%C3%B6z%C3%BCm/" aria-label="LinkedIn" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/agilecozum/" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <link rel="stylesheet" href="../chatbot.css">
+    <script src="../theme-toggle.js"></script>
+    <script src="../script.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+
+</html>

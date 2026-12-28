@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Dashboard: Sharing Time and Targeting Decision Screen - Agile Çözüm</title>
+    <meta name="description"
+        content="Excel-based decision dashboard that analyzes sales and order data across hour, day, city, and demographic breakdowns, optimizing marketing planning.">
+    <meta name="keywords"
+        content="excel dashboard, data analysis, targeting, marketing optimization, sales analysis, decision support system, agile çözüm">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=3">
+    <style>
+        #page-blog-post {
+            background-color: var(--bg-primary);
+        }
+
+        /* Hero Section Styling */
+        .post-hero-mega {
+            background: linear-gradient(135deg, #1E3A8A 0%, var(--primary-blue) 50%, var(--neon-cyan) 100%) !important;
+            background-attachment: fixed;
+            position: relative;
+            padding: 6rem 0;
+            color: white;
+            overflow: hidden;
+        }
+
+        .post-hero-mega::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(34, 211, 238, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .post-hero-mega .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-mega-content {
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .post-hero-text span.tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-mega-content h1 {
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 2rem;
+            color: #ffffff;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-mega-content p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            line-height: 1.6;
+            margin-top: 1.5rem;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 2rem 0;
+            background: var(--bg-secondary);
+        }
+
+        .breadcrumb ol {
+            list-style: none;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb li::after {
+            content: '/';
+            margin-left: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb li:last-child::after {
+            content: '';
+        }
+
+        /* Content Section */
+        .post-content-premium {
+            padding: 5rem 0;
+        }
+
+        .post-content-premium .section-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .post-content-premium h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 3rem 0 1.5rem 0;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .post-content-premium h2 i {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+        }
+
+        .post-content-premium p {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .post-content-premium ul {
+            list-style: none;
+            margin: 1.5rem 0 2rem 0;
+        }
+
+        .post-content-premium ul li {
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .post-content-premium ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--neon-cyan);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .post-content-premium .inline-image {
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .post-content-premium .inline-image img {
+            max-width: 100%;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .post-content-premium figcaption {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Metrics/Stats Grid */
+        .post-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            padding: 3rem;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+        }
+
+        .metric-item {
+            text-align: center;
+        }
+
+        .metric-item h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-item p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-mega-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .post-content-premium {
+                padding: 3rem 0;
+            }
+        }
+
+        /* Related Posts */
+        .related-posts {
+            padding: 5rem 0;
+            background: var(--bg-secondary);
+            margin-top: 3rem;
+        }
+
+        .related-posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .related-post-card {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .related-post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .related-post-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .related-post-card-content {
+            padding: 2rem;
+        }
+
+        .related-post-card span {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .related-post-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .related-post-card a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .related-post-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer Basic Fix */
+        .nb-footer {
+            background: var(--footer-bg);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--footer-text);
+        }
+
+        .nb-social-links {
+            margin-top: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+    </style>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "uthu6wx154");
+    </script>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLSBRKS3DK"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-VLSBRKS3DK');
+    </script>
+</head>
+
+<body id="page-blog-post">
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="../logogündüz.png" alt="Agile Çözüm Logo" id="site-logo">
+                    <div class="logo-text-group">
+                        <span class="logo-text">AGILE ÇÖZÜM</span>
+                        <span class="logo-subtext">Consulting & Training</span>
+                    </div>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="kreatif-dijital.html">Digital Design & Brand Management</a>
+                        <a href="veri-yapay-zeka.html">AI & Data Analytics</a>
+                        <a href="surec-operasyonel.html">Operational Excellence</a>
+                    </div>
+                </li>
+                <li><a href="egitim.html">Trainings</a></li>
+                <li><a href="hakkimizda.html">About Us</a></li>
+                <li><a href="blog.html">Case Studies</a></li>
+                <li><a href="iletisim.html">Contact</a></li>
+            </ul>
+            <div class="header-actions">
+                <div class="language-switcher">
+                    <a href="../blog-excel-dashboard.html" class="lang-btn" data-lang="tr" onclick="localStorage.setItem('preferredLanguage', 'tr');">TR</a>
+                    <span class="lang-divider">|</span>
+                    <a href="#" class="lang-btn active" data-lang="en" onclick="localStorage.setItem('preferredLanguage', 'en');">EN</a>
+                </div>
+                <button id="theme-toggle" class="theme-toggle-button" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-toggle" aria-label="Open Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-mega hero-small">
+            <div class="hero-bg-decoration">
+                <div class="waves-container">
+                    <svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28"
+                        preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="wave-gradient-edu" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:var(--primary-blue);stop-opacity:0.1" />
+                                <stop offset="100%" style="stop-color:var(--neon-blue);stop-opacity:0.05" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
+                            fill="url(#wave-gradient-edu)" opacity="0.5">
+                            <animate attributeName="d" dur="8s" repeatCount="indefinite" values="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z;
+                                        M-160 44c30 0 58-22 88-22s 58 22 88 22 58-22 88-22 58 22 88 22 v44h-352z;
+                                        M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                        </path>
+                    </svg>
+                </div>
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="gradient-orb"></div>
+            </div>
+            <div class="container">
+                <div class="hero-mega-content">
+                    <span class="tag fade-in-up">DATA ANALYTICS</span>
+                    <h1 class="fade-in-up">Marketing Decision <br><span class="highlight">
+                            Dashboard</span></h1>
+                    <p class="fade-in-up delay-1">Excel-based decision screen that makes the sharing plan manageable by consolidating sales/order data across hour, day, city, and demographic breakdowns.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Breadcrumb -->
+        <section class="breadcrumb">
+            <div class="container">
+                <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="blog.html">Case Studies</a></li>
+                    <li>Excel Decision Dashboard</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Content Section -->
+        <section class="post-content-premium">
+            <div class="container">
+                <div class="section-content">
+                    <!-- Problemin Tanımı -->
+                    <div>
+                        <h2><i class="fas fa-bullseye"></i>Operational Definition of the Problem</h2>
+                        <p>Content and campaign performance on digital channels depends as much on 'what is shared' as it does on 'when, to whom, and in what region' it is shared. When a sharing plan is executed without considering the hour/period/city breakdown, performance variation occurs with the same budget and same content.</p>
+                        <p>This situation leads to fluctuations in reach, engagement, and order conversion, errors in resource planning in marketing operations, and reporting disputes. The uncertainty that needs to be managed is the inability to tie timing, target audience, and geographic distribution to a measurable decision set.</p>
+                    </div>
+
+                    <!-- Neden Bu Analiz Yapıldı? -->
+                    <div>
+                        <h2><i class="fas fa-search"></i>Why Was This Analysis Conducted?</h2>
+                        <p>Intuitive sharing times and 'general audience' targeting produce the following operational risks:</p>
+                        <ul>
+                            <li>Peak load windows are missed, the same content is consumed during low demand hours.</li>
+                            <li>Campaign resources are scaled incorrectly, budget and team effort are distributed to inefficient hours.
+                            </li>
+                            <li>When regional demand concentration is not taken into account, content/offer mismatch increases.</li>
+                            <li>If demographic composition is not visible, the message language and creative format standard are corrupted.
+                            </li>
+                        </ul>
+                        <p>Therefore, with an engineering approach, a need arose for a decision-oriented dashboard that consolidates time, day, city, and demographic breakdowns on a single screen.</p>
+                    </div>
+
+                    <!-- Kullanılan Mühendislik Yaklaşımı -->
+                    <div>
+                        <h2><i class="fas fa-cogs"></i>Engineering Approach / Methodology Used</h2>
+                        <p>Within the scope of the study, a scenario logic was constructed based on the following assumptions and parameters:</p>
+
+                        <h3>Assumptions</h3>
+                        <ul>
+                            <li>Order volume is sensitive to sharing/activity timing.</li>
+                            <li>Day and hour breakdowns represent the operational rhythm, user behavior, and traffic density.</li>
+                            <li>City breakdown is decisive for logistics/delivery expectations and local campaign response.
+                            </li>
+                        </ul>
+
+                        <h3>Parameters</h3>
+                        <ul>
+                            <li>Order density based on time zone (peak hour, low hour)</li>
+                            <li>Order distribution by day (weekly rhythm, peak day, weak day)</li>
+                            <li>Order weight and demographic composition by city (gender and age)</li>
+                        </ul>
+
+                        <figure class="inline-image">
+                            <img src="../yapay-zeka-veri-analizi/ornek/excel-dashboard.jpg"
+                                alt="Excel Dashboard Screenshot">
+                            <figcaption>Excel Decision Dashboard screen where sales and targeting data are consolidated.
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <!-- Bulguların Yönetimsel Yorumu -->
+                    <div>
+                        <h2><i class="fas fa-chart-bar"></i>Managerial Interpretation of Findings</h2>
+                        <p>The dashboard carries operational decision making to a 'single screen' logic. When timing, targeting, and geographic distribution become trackable on the same table, marketing operations evolve from a reporting activity into a process management discipline.</p>
+
+                        <div class="post-metrics">
+                            <div class="metric-item">
+                                <h3>Peak Hours</h3>
+                                <p>Made Visible</p>
+                            </div>
+                            <div class="metric-item">
+                                <h3>100%</h3>
+                                <p>Trackable Decision Set</p>
+                            </div>
+                        </div>
+
+                        <p><strong>Opportunities:</strong> A standard of conversion-oriented content during peak hours and community-oriented content during low hours has become applicable. Additionally, standardization of creative sets according to demographic composition has been ensured.</p>
+                    </div>
+
+                    <!-- Kurumsal Kazanımlar -->
+                    <div>
+                        <h2><i class="fas fa-trophy"></i>Corporate and Operational Achievements</h2>
+                        <ul>
+                            <li><strong>Standardization:</strong> Sharing hours and days, including seasonality, are tied to standard decision rules.</li>
+                            <li><strong>Traceability:</strong> Performance differences based on hour/day/city/demographics can be audited on a single screen.</li>
+                            <li><strong>Capacity Security:</strong> Content production and publishing operations are planned according to peak windows.</li>
+                            <li><strong>Cost Control:</strong> Budget leakage in low-performance windows is reduced.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Sonuç -->
+                    <div>
+                        <h2><i class="fas fa-check-double"></i>Conclusion - Consulting Perspective</h2>
+                        <p>This screen elevates sharing and campaign management from the level of 'producing content' to the level of 'managing operational decisions'. By gathering hour-day-city-demographic breakdowns within the same decision framework, peak load windows, regional priorities, and target audience composition become visible. Ultimately, the marketing budget and effort are managed not intuitively, but with a data-driven and standardized logic.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="contact-cta" style="margin-top: 0;">
+            <div class="container text-center">
+                <h2>Establish Data-Driven Decision Mechanisms</h2>
+                <p>Contact us to transform your business's sales and operational data into strategic assets.</p>
+                <a href="iletisim.html" class="btn btn-mega-primary" style="margin-top: 20px;">
+                    <i class="fas fa-paper-plane"></i> Contact Us Now
+                </a>
+            </div>
+        </section>
+
+        <!-- Related Posts -->
+        <section class="related-posts">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h2 style="font-size: 2rem; font-weight: 700;">Other Success Stories</h2>
+                </div>
+                <div class="related-posts-grid">
+                    <div class="related-post-card">
+                        <img src="../yapay-zeka-veri-analizi/ornek/veri-ambari-bi.jpg" alt="Data Warehouse">
+                        <div class="related-post-card-content">
+                            <span>BUSINESS INTELLIGENCE</span>
+                            <h3>Data Warehouse and Business Intelligence Modernization</h3>
+                            <a href="blog-veri-ambari.html">Detailed Review <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="related-post-card">
+                        <img src="../yapay-zeka-veri-analizi/ornek/musteri-segmentasyon.jpg" alt="Customer Segmentation">
+                        <div class="related-post-card-content">
+                            <span>DATA ANALYTICS</span>
+                            <h3>Customer Behavior Segmentation</h3>
+                            <a href="blog-musteri-segmentasyonu.html">Detailed Review <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="nb-footer">
+        <div class="container">
+            <p>&copy; 2025 Agile Çözüm. All Rights Reserved.</p>
+            <div class="nb-social-links">
+                <a href="https://www.linkedin.com/in/agile-%C3%A7%C3%B6z%C3%BCm/" aria-label="LinkedIn" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/agilecozum/" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <link rel="stylesheet" href="../chatbot.css">
+    <script src="../theme-toggle.js"></script>
+    <script src="../script.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+
+</html>

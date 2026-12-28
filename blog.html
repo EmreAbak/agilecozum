@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaka Çalışmaları - Agile Çözüm</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "uthu6wx154");
+    </script>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLSBRKS3DK"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-VLSBRKS3DK');
+    </script>
+</head>
+
+<body id="page-blog">
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="logogündüz.png" alt="Agile Çözüm Logo" id="site-logo">
+                    <div class="logo-text-group">
+                        <span class="logo-text">AGILE ÇÖZÜM</span>
+                        <span class="logo-subtext">Danışmanlık ve Eğitim</span>
+                    </div>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Hizmetlerimiz <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="kreatif-dijital.html">Dijital Tasarım & Marka Yönetimi</a>
+                        <a href="veri-yapay-zeka.html">Yapay Zeka ve Veri Analizi</a>
+                        <a href="surec-operasyonel.html">Operasyonel Mükemmellik</a>
+                    </div>
+                </li>
+                <li><a href="egitim.html">Eğitimler</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                <li><a href="blog.html" class="active">Vaka Çalışmaları</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+            <div class="header-actions">
+                <div class="language-switcher">
+                    <a href="#" class="lang-btn active" data-lang="tr" onclick="try{localStorage.setItem('preferredLanguage','tr');}catch(e){}">TR</a>
+                    <span class="lang-divider">|</span>
+                    <a href="en/blog.html" class="lang-btn" data-lang="en" onclick="try{localStorage.setItem('preferredLanguage','en');}catch(e){}">EN</a>
+                </div>
+                <button id="theme-toggle" class="theme-toggle-button" aria-label="Temayı Değiştir">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-toggle" aria-label="Menüyü Aç">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- MEGA HERO SECTION (CASE STUDIES) -->
+        <section id="hero" class="hero-mega hero-small">
+            <div class="hero-bg-decoration">
+                <div class="waves-container">
+                    <svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28"
+                        preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="wave-gradient-case" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:var(--primary-blue);stop-opacity:0.1" />
+                                <stop offset="100%" style="stop-color:var(--neon-cyan);stop-opacity:0.06" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
+                            fill="url(#wave-gradient-case)" opacity="0.5">
+                            <animate attributeName="d" dur="10s" repeatCount="indefinite" values="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z;
+                                        M-160 44c30 0 58-24 88-24s 58 24 88 24 58-24 88-24 58 24 88 24 v44h-352z;
+                                        M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                        </path>
+                    </svg>
+                </div>
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="gradient-orb"></div>
+            </div>
+            <div class="container">
+                <div class="hero-mega-content">
+                    <span class="tag tag-blue fade-in-up">BAŞARI HİKAYELERİ</span>
+                    <h1 class="fade-in-up delay-1">Vaka <span class="highlight">Çalışmaları</span></h1>
+                    <p class="fade-in-up delay-2">Çalıştığımız firmaların onayıyla paylaştığımız,<br>veriye
+                        dayalı stratejik dönüşüm çözümlerimiz.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CASE STUDIES INTRO SECTION -->
+        <section class="hook-section">
+            <div class="container">
+                <div class="hook-grid">
+                    <div class="hook-content reveal">
+                        <span class="tag tag-blue">ÇÖZÜM ODAKLI YAKLAŞIM</span>
+                        <h2>Ölçülebilir Sonuçlar, <span class="highlight">Somut İyileştirmeler</span></h2>
+                        <p>Her vaka çalışmamız, kurumların operasyonel mükemmelliğe ulaşma yolculuğunda attıkları somut
+                            adımları ve elde ettikleri ölçülebilir sonuçları belgeler. Veriye dayalı yaklaşımımız, her
+                            projede gözlemlenebilir ve ölçülebilir iyileştirmeler sağlar.</p>
+                        <ul class="benefit-list" style="list-style: none; margin-top: 1.5rem;">
+                            <li><i class="fas fa-check-circle"
+                                    style="color: var(--neon-cyan); margin-right: 10px;"></i>Veriye Dayalı Çözümler</li>
+                            <li><i class="fas fa-check-circle"
+                                    style="color: var(--neon-cyan); margin-right: 10px;"></i>Ölçülebilir Sonuçlar</li>
+                            <li><i class="fas fa-check-circle"
+                                    style="color: var(--neon-cyan); margin-right: 10px;"></i>Sürdürülebilir
+                                İyileştirmeler</li>
+                        </ul>
+                    </div>
+                    <div class="hook-visual reveal">
+                        <div class="hook-stat-card"
+                            style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--neon-cyan) 100%); border-radius: 20px; padding: 3rem; color: white; text-align: center; box-shadow: var(--shadow-lg);">
+                            <h3 style="font-size: 2.5rem; margin-bottom: 0.5rem;">100+</h3>
+                            <p style="font-size: 1.1rem; margin: 0; font-weight: 600;">Tamamlanan Proje</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Öne Çıkan Vaka - Hook Style -->
+        <section class="hook-section">
+            <div class="container">
+                <div class="hook-grid">
+                    <div class="hook-visual reveal">
+                        <a href="blog-post-1.html" class="case-card-img-wrap"
+                            style="height: auto; background: transparent; border-radius: 20px;">
+                            <img src="operasyonel-mukemmellik/ornek/a3-problem-cozme.jpg" alt="A3 Metodolojisi"
+                                class="case-card-img" style="padding: 0; border-radius: 20px; object-fit: cover;">
+                        </a>
+                    </div>
+                    <div class="hook-content reveal">
+                        <span class="tag tag-blue">STRATEJİK ÇÖZÜM</span>
+                        <h2>A3 Metodolojisi ile <br><span class="highlight">Üretimde Kalite Dönüşümü</span></h2>
+                        <p>Endüstriyel üretimde kalite problemlerinin kök nedenlerine inerek, süreçleri bilimsel
+                            yöntemlerle nasıl stabilize ettiğimizi keşfedin.</p>
+                        <div style="margin-top: 2rem; display: flex; gap: 30px;">
+                            <div>
+                                <h4 style="color: var(--primary-blue); font-size: 1.5rem; margin: 0;">100%</h4>
+                                <p style="color: var(--text-secondary); margin: 0.5rem 0 0 0;">Kalite İyileştirme</p>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--primary-blue); font-size: 1.5rem; margin: 0;">1 Hafta</h4>
+                                <p style="color: var(--text-secondary); margin: 0.5rem 0 0 0;">Uygulama Süresi</p>
+                            </div>
+                        </div>
+                        <div style="margin-top: 2rem;">
+                            <a href="blog-post-1.html" class="btn btn-primary">Detaylı İnceleme <i
+                                    class="fas fa-arrow-right" style="margin-left: 8px;"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vaka Çalışmaları Başlık (Eski Format Korundu) -->
+        <div class="section-title text-center" style="margin-top: 5rem; margin-bottom: 3rem;">
+            <h2>Diğer <span class="highlight">Başarı Hikayelerimiz</span></h2>
+        </div>
+
+        <!-- Vaka Çalışmaları İçerik Alanı (Sola Yapıştırılmış Dilimleyici) -->
+        <section style="padding-bottom: 5rem;">
+            <div class="container">
+                <div class="vaka-main-container">
+                    <!-- SLICER (SOLA YAPIŞTIRILDI) -->
+                    <aside class="vaka-slicer reveal">
+                        <span class="slicer-label">Kategoriler</span>
+                        <div class="slicer-list">
+                            <button class="slicer-btn active" data-filter="all">
+                                <span>Tümü</span>
+                                <span class="slicer-count">12</span>
+                            </button>
+                            <button class="slicer-btn" data-filter="operasyonel">
+                                <span>Operasyonel Mükemmellik</span>
+                                <span class="slicer-count">6</span>
+                            </button>
+                            <button class="slicer-btn" data-filter="yapay-zeka">
+                                <span>Yapay Zeka & Veri</span>
+                                <span class="slicer-count">7</span>
+                            </button>
+                            <button class="slicer-btn" data-filter="dijital">
+                                <span>Dijital Tasarım</span>
+                                <span class="slicer-count">2</span>
+                            </button>
+                        </div>
+                    </aside>
+
+                    <!-- GRID ALANI -->
+                    <div class="vaka-grid-area">
+                        <div id="vaka-grid"
+                            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem;">
+                            <!-- Depo Analizi -->
+                            <article class="reveal vaka-article-card" data-category="operasyonel yapay-zeka"
+                                style="background: var(--bg-card); border-radius: 16px; box-shadow: var(--shadow-md);">
+                                <a href="blog-depo-analizi.html" class="case-card-img-wrap">
+                                    <img src="operasyonel-mukemmellik/ornek/atil-depo-dashboard.png" alt="Depo Analizi"
+                                        class="case-card-img">
+                                </a>
+                                <div style="padding: 2rem;">
+                                    <span class="tag tag-blue">DEPO YÖNETİMİ</span>
+                                    <h3 style="margin: 1rem 0; font-size: 1.25rem;"><a href="blog-depo-analizi.html"
+                                            style="text-decoration: none; color: inherit;">Atıl Stokların
+                                            Görünürlüğü</a></h3>
+                                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Veri madenciliği ile
+                                        depo kapasitesini %25 daha verimli hale getirdik.</p>
+                                    <a href="blog-depo-analizi.html"
+                                        style="color: var(--primary-blue); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">Oku
+                                        <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </article>
+
+                            <!-- Yetkinlik Matrisi -->
+                            <article class="reveal vaka-article-card" data-category="operasyonel"
+                                style="background: var(--bg-card); border-radius: 16px; box-shadow: var(--shadow-md);">
+                                <a href="blog-yetkinlik-matrisi.html" class="case-card-img-wrap">
+                                    <img src="operasyonel-mukemmellik/ornek/calisan-ozel-beceri-matrisi.png"
+                                        alt="Yetkinlik Matrisi" class="case-card-img">
+                                </a>
+                                <div style="padding: 2rem;">
+                                    <span class="tag tag-blue">İNSAN KAYNAKLARI</span>
+                                    <h3 style="margin: 1rem 0; font-size: 1.25rem;"><a
+                                            href="blog-yetkinlik-matrisi.html"
+                                            style="text-decoration: none; color: inherit;">Yetkinlik Matrisi ile
+                                            Planlama</a></h3>
+                                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Kurumsal hafızanın
+                                        korunması ve doğru personelin doğru istasyona yerleştirilmesi.</p>
+                                    <a href="blog-yetkinlik-matrisi.html"
+                                        style="color: var(--primary-blue); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">Oku
+                                        <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </article>
+
+                            <!-- Makine Performans -->
+                            <article class="reveal vaka-article-card" data-category="operasyonel yapay-zeka"
+                                style="background: var(--bg-card); border-radius: 16px; box-shadow: var(--shadow-md);">
+                                <a href="blog-makine-performans.html" class="case-card-img-wrap">
+                                    <img src="operasyonel-mukemmellik/ornek/makine-performans-olcumu.png"
+                                        alt="Makine Performans" class="case-card-img">
+                                </a>
+                                <div style="padding: 2rem;">
+                                    <span class="tag tag-blue">VERİMLİLİK</span>
+                                    <h3 style="margin: 1rem 0; font-size: 1.25rem;"><a
+                                            href="blog-makine-performans.html"
+                                            style="text-decoration: none; color: inherit;">OEE Analizi ve Kapasite</a>
+                                    </h3>
+                                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Makine parkurundan
+                                        alınan gerçek verilerle duruş sürelerinin %15 azaltılması.</p>
+                                    <a href="blog-makine-performans.html"
+                                        style="color: var(--primary-blue); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">Oku
+                                        <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </article>
+
+                            <!-- Norm Kadro -->
+                            <article class="reveal vaka-article-card" data-category="operasyonel yapay-zeka"
+                                style="background: var(--bg-card); border-radius: 16px; box-shadow: var(--shadow-md);">
+                                <a href="blog-norm-kadro.html" class="case-card-img-wrap">
+                                    <img src="operasyonel-mukemmellik/ornek/norm-kadro.jpg" alt="Norm Kadro"
+                                        class="case-card-img">
+                                </a>
+                                <div style="padding: 2rem;">
+                                    <span class="tag tag-blue">NORM KADRO</span>
+                                    <h3 style="margin: 1rem 0; font-size: 1.25rem;"><a href="blog-norm-kadro.html"
+                                            style="text-decoration: none; color: inherit;">Bilimsel Norm Kadro
+                                            Analizi</a></h3>
+                                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Matematiksel
+                                        modellerle doğru personel sayısının belirlenmesi.</p>
+                                    <a href="blog-norm-kadro.html"
+                                        style="color: var(--primary-blue); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">Oku
+                                        <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </article>
+
+                            <!-- Talep Tahmini -->
+                            <article class="reveal vaka-article-card" data-category="yapay-zeka"
+                                style="background: var(--bg-card); border-radius: 16px; box-shadow: var(--shadow-md);">
+                                <a href="blog-talep-tahmini.html" class="case-card-img-wrap">
+                                    <img src="operasyonel-mukemmellik/ornek/talep-tahmin-analizi.png"
+                                        alt="Talep Tahmini" class="case-card-img">
+                                </a>
+                                <div style="padding: 2rem;">
+                                    <span class="tag tag-blue">PLANLAMA</span>
+                                    <h3 style="margin: 1rem 0; font-size: 1.25rem;"><a href="blog-talep-tahmini.html"
+                                            style="text-decoration: none; color: inherit;">Talep Tahmini Sapma
+                                            Analizi</a></h3>
+                                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Piyasa
+                                        dalgalanmalarına karşı proaktif kapasite yönetimi.</p>
+                                    <a href="blog-talep-tahmini.html"
+                                        style="color: var(--primary-blue); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">Oku
+                                        <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </article>
+
+                            <!-- Zaman Etüdü -->
+                            <article class="reveal vaka-article-card" data-category="operasyonel"
+                                style="background: var(--bg-card); border-radius: 16px; box-shadow: var(--shadow-md);">
+                                <a href="blog-zaman-etudu.html" class="case-card-img-wrap">
+                                    <img src="operasyonel-mukemmellik/ornek/zaman-etudu.png" alt="Zaman Etüdü"
+                                        class="case-card-img">
+                                </a>
+                                <div style="padding: 2rem;">
+                                    <span class="tag tag-blue">METOT ANALİZİ</span>
+                                    <h3 style="margin: 1rem 0; font-size: 1.25rem;"><a href="blog-zaman-etudu.html"
+                                            style="text-decoration: none; color: inherit;">Zaman Etüdü ve
+                                            İyileştirme</a></h3>
+                                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Katma değersiz
+                                        sürelerin ayrıştırılarak çevrim sürelerinin optimize edilmesi.</p>
+                                    <a href="blog-zaman-etudu.html"
+                                        style="color: var(--primary-blue); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">Oku
+                                        <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </article>
+
+                            <!-- İş Akışı -->
+                            <article class="reveal vaka-article-card" data-category="operasyonel"
+                                style="background: var(--bg-card); border-radius: 16px; box-shadow: var(--shadow-md);">
+                                <a href="blog-is-akisi.html" class="case-card-img-wrap">
+                                    <img src="operasyonel-mukemmellik/ornek/is-akisi.png" alt="İş Akışı"
+                                        class="case-card-img">
+                                </a>
+                                <div style="padding: 2rem;">
+                                    <span class="tag tag-blue">SÜREÇ ANALİZİ</span>
+                                    <h3 style="margin: 1rem 0; font-size: 1.25rem;"><a href="blog-is-akisi.html"
+                                            style="text-decoration: none; color: inherit;">Süreçlerinizi Kontrol
+                                            Edin</a></h3>
+                                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">İş akışlarınızı
+                                        haritalandırmak ve süreçlerinizi standardize etmek.</p>
+                                    <a href="blog-is-akisi.html"
+                                        style="color: var(--primary-blue); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">Oku
+                                        <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </article>
+
+                            <!-- Excel Dashboard -->
+                            <article class="reveal vaka-article-card" data-category="yapay-zeka"
+                                style="background: var(--bg-card); border-radius: 16px; box-shadow: var(--shadow-md);">
+                                <a href="blog-excel-dashboard.html" class="case-card-img-wrap">
+                                    <img src="yapay-zeka-veri-analizi/ornek/excel-dashboard.jpg" alt="Excel Dashboard"
+                                        class="case-card-img">
+                                </a>
+                                <div style="padding: 2rem;">
+                                    <span class="tag tag-blue">VERİ ANALİTİĞİ</span>
+                                    <h3 style="margin: 1rem 0; font-size: 1.25rem;"><a href="blog-excel-dashboard.html"
+                                            style="text-decoration: none; color: inherit;">Karar Destek Dashboard
+                                            (Excel)</a></h3>
+                                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Pazarlama
+                                        operasyonlarını optimize eden çok boyutlu analiz sistemi.</p>
+                                    <a href="blog-excel-dashboard.html"
+                                        style="color: var(--primary-blue); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">Oku
+                                        <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </article>
+
+                            <!-- Oryantasyon Modülü -->
+                            <article class="reveal vaka-article-card" data-category="yapay-zeka"
+                                style="background: var(--bg-card); border-radius: 16px; box-shadow: var(--shadow-md);">
+                                <a href="blog-oryantasyon-modulu.html" class="case-card-img-wrap">
+                                    <img src="yapay-zeka-veri-analizi/ornek/oryantasyon-modulu.jpg"
+                                        alt="Oryantasyon Modülü" class="case-card-img">
+                                </a>
+                                <div style="padding: 2rem;">
+                                    <span class="tag tag-blue">OPERASYONEL DESTEK</span>
+                                    <h3 style="margin: 1rem 0; font-size: 1.25rem;"><a
+                                            href="blog-oryantasyon-modulu.html"
+                                            style="text-decoration: none; color: inherit;">ERP Oryantasyon Modülü</a>
+                                    </h3>
+                                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">ERP kullanımını
+                                        standardize eden ve bilgiye erişimi hızlandıran yapı.</p>
+                                    <a href="blog-oryantasyon-modulu.html"
+                                        style="color: var(--primary-blue); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">Oku
+                                        <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </article>
+
+                            <!-- Veri Ambarı -->
+                            <article class="reveal vaka-article-card" data-category="yapay-zeka"
+                                style="background: var(--bg-card); border-radius: 16px; box-shadow: var(--shadow-md);">
+                                <a href="blog-veri-ambari.html" class="case-card-img-wrap">
+                                    <img src="yapay-zeka-veri-analizi/ornek/veri-ambari-bi.jpg" alt="Veri Ambarı"
+                                        class="case-card-img">
+                                </a>
+                                <div style="padding: 2rem;">
+                                    <span class="tag tag-blue">İŞ ZEKASI</span>
+                                    <h3 style="margin: 1rem 0; font-size: 1.25rem;"><a href="blog-veri-ambari.html"
+                                            style="text-decoration: none; color: inherit;">Veri Ambarı
+                                            Modernizasyonu</a></h3>
+                                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Kurumsal verilerin
+                                        tek platformda toplanması ve anlık KPI takibi.</p>
+                                    <a href="blog-veri-ambari.html"
+                                        style="color: var(--primary-blue); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">Oku
+                                        <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </article>
+
+                            <!-- Premium Tasarım -->
+                            <article class="reveal vaka-article-card" data-category="dijital"
+                                style="background: var(--bg-card); border-radius: 16px; box-shadow: var(--shadow-md);">
+                                <a href="blog-brabus-sosyal-medya.html" class="case-card-img-wrap">
+                                    <img src="grafik-tasarim/calismalar/brabus-post-telefon-kabi-post.jpg"
+                                        alt="Premium Tasarım" class="case-card-img">
+                                </a>
+                                <div style="padding: 2rem;">
+                                    <span class="tag tag-blue">SOSYAL MEDYA</span>
+                                    <h3 style="margin: 1rem 0; font-size: 1.25rem;"><a
+                                            href="blog-brabus-sosyal-medya.html"
+                                            style="text-decoration: none; color: inherit;">Lüks Marka Sosyal Medya
+                                            Tasarımı</a>
+                                    </h3>
+                                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Premium otomotiv
+                                        sektörü için tasarlanan kurumsal sosyal medya görselleri.</p>
+                                    <a href="blog-brabus-sosyal-medya.html"
+                                        style="color: var(--primary-blue); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">Oku
+                                        <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </article>
+
+
+                            <!-- Kreatif Ambalaj -->
+                            <article class="reveal vaka-article-card" data-category="dijital"
+                                style="background: var(--bg-card); border-radius: 16px; box-shadow: var(--shadow-md);">
+                                <a href="blog-godiva-ambalaj.html" class="case-card-img-wrap">
+                                    <img src="grafik-tasarim/calismalar/godiva-urun-ambalaji.jpg" alt="Ambalaj Tasarımı"
+                                        class="case-card-img">
+                                </a>
+                                <div style="padding: 2rem;">
+                                    <span class="tag tag-blue">AMBALAJ TASARIMI</span>
+                                    <h3 style="margin: 1rem 0; font-size: 1.25rem;"><a href="blog-godiva-ambalaj.html"
+                                            style="text-decoration: none; color: inherit;">Premium Ambalaj Tasarımı</a>
+                                    </h3>
+                                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Farklı sektördeki
+                                        markaların kalite algısını pekiştiren ambalaj çözümleri.</p>
+                                    <a href="blog-godiva-ambalaj.html"
+                                        style="color: var(--primary-blue); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">Oku
+                                        <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA SECTION (Eski Format Korundu) -->
+        <section class="contact-cta">
+            <div class="container text-center">
+                <h2>Vaka Çalışmalarımız Size İlham Versin</h2>
+                <p>Benzer başarı hikayelerini sizin işletmenizde de yazmak için yanınızdayız.</p>
+                <a href="iletisim.html" class="btn btn-mega-primary" style="margin-top: 20px;">
+                    <i class="fas fa-paper-plane"></i> Hemen İletişime Geçin
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer style="background: var(--footer-bg); padding: 2rem 0; text-align: center; color: var(--footer-text);">
+        <p>&copy; 2025 Agile Çözüm. Tüm Hakları Saklıdır.</p>
+        <div style="margin-top: 1rem; font-size: 1.5rem;">
+            <a href="https://www.linkedin.com/in/agile-%C3%A7%C3%B6z%C3%BCm/" target="_blank"
+                style="color: inherit; margin: 0 10px; transition: color 0.3s;"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.instagram.com/agilecozum/" target="_blank"
+                style="color: inherit; margin: 0 10px; transition: color 0.3s;"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const slicerBtns = document.querySelectorAll('.slicer-btn');
+            const cards = document.querySelectorAll('.vaka-article-card');
+
+            slicerBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Buton aktiflik durumunu değiştir
+                    slicerBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    cards.forEach(card => {
+                        const categories = card.getAttribute('data-category') || '';
+                        if (filterValue === 'all' || categories.split(' ').includes(filterValue)) {
+                            card.classList.remove('hidden');
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0) scale(1)';
+                                card.style.pointerEvents = 'auto';
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px) scale(0.95)';
+                            card.style.pointerEvents = 'none';
+                            setTimeout(() => {
+                                card.classList.add('hidden');
+                            }, 400); // Transition süresiyle uyumlu
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+    </main>
+
+    <link rel="stylesheet" href="chatbot.css">
+    <script src="theme-toggle.js"></script>
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+
+</html>

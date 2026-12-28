@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yapay Zeka & Veri Analizi - Agile Çözüm</title>
+    <meta name="description"
+        content="Veri varlıklarınızı stratejik bir avantaja dönüştürerek, karar verme süreçlerinizi hızlandıran ve operasyonel doğruluğu artıran yapay zeka çözümleri sunar.">
+    <meta name="keywords"
+        content="Agile Çözüm, yapay zeka, veri analizi, veri yönetimi, dashboard, KPI, karar destek sistemleri, tahmine dayalı modeller, ileri analitik, otomasyon">
+    <meta name="author" content="Agile Çözüm Ekibi">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "uthu6wx154");
+    </script>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLSBRKS3DK"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-VLSBRKS3DK');
+    </script>
+</head>
+
+<body id="page-yapay-zeka">
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="logogündüz.png" alt="Agile Çözüm Logo" id="site-logo">
+                    <div class="logo-text-group">
+                        <span class="logo-text">AGILE ÇÖZÜM</span>
+                        <span class="logo-subtext">Danışmanlık ve Eğitim</span>
+                    </div>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Hizmetlerimiz <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="kreatif-dijital.html">Dijital Tasarım & Marka Yönetimi</a>
+                        <a href="veri-yapay-zeka.html">Yapay Zeka ve Veri Analizi</a>
+                        <a href="surec-operasyonel.html">Operasyonel Mükemmellik</a>
+                    </div>
+                </li>
+                <li><a href="egitim.html">Eğitimler</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                <li><a href="blog.html">Vaka Çalışmaları</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+            <div class="header-actions">
+                <div class="language-switcher">
+                    <a href="#" class="lang-btn active" data-lang="tr" onclick="try{localStorage.setItem('preferredLanguage','tr');}catch(e){}">TR</a>
+                    <span class="lang-divider">|</span>
+                    <a href="en/veri-yapay-zeka.html" class="lang-btn" data-lang="en" onclick="try{localStorage.setItem('preferredLanguage','en');}catch(e){}">EN</a>
+                </div>
+                <button id="theme-toggle" class="theme-toggle-button" aria-label="Temayı Değiştir">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-toggle" aria-label="Menüyü Aç">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- MEGA HERO SECTION (AI & DATA) -->
+        <section id="hero" class="hero-mega hero-small">
+            <div class="hero-bg-decoration">
+                <div class="waves-container">
+                    <svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28"
+                        preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="wave-gradient-ai" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:var(--primary-blue);stop-opacity:0.1" />
+                                <stop offset="100%" style="stop-color:var(--neon-blue);stop-opacity:0.07" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
+                            fill="url(#wave-gradient-ai)" opacity="0.5">
+                            <animate attributeName="d" dur="8s" repeatCount="indefinite" values="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z;
+                                        M-160 44c30 0 58-22 88-22s 58 22 88 22 58-22 88-22 58 22 88 22 v44h-352z;
+                                        M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                        </path>
+                    </svg>
+                </div>
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="gradient-orb"></div>
+            </div>
+            <div class="container">
+                <div class="hero-mega-content">
+                    <span class="tag tag-blue fade-in-up">TEKNOLOJİ & VERİ</span>
+                    <h1 class="fade-in-up delay-1">Yapay Zeka & <br><span class="highlight">Veri Analitiği</span>
+                    </h1>
+                    <p class="fade-in-up delay-2">Veri varlıklarınızı stratejik bir avantaja dönüştürerek, karar
+                        verme<br>
+                        süreçlerinizi hızlandıran ve operasyonel doğruluğu artıran akıllı çözümler.</p>
+                    <div class="hero-actions fade-in-up delay-3" style="margin-top: 2rem;">
+                        <a href="iletisim.html" class="btn btn-mega-primary">Verinizi Keşedin</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICE DETAILS (PREMIUM HOOK STYLE) -->
+        <section class="hook-section">
+            <div class="container">
+                <div class="hook-grid">
+                    <div class="hook-content reveal">
+                        <span class="tag tag-blue">AI ENTEGRASYONU</span>
+                        <h2>Akıllı Süreç <br><span class="highlight">Tasarımı</span></h2>
+                        <p>İş akışları analiz edilerek yapay zekâ ile otomasyona uygun alanlar belirlenir. Kuruma
+                            özel
+                            modeller devreye alınarak hız, doğruluk ve karar destek kabiliyeti artırılır. Eğitim
+                            botları
+                            ve chatbot çözümleri bu yapıya entegre edilir.</p>
+                        <ul class="benefit-list" style="list-style: none; margin-top: 1.5rem;">
+                            <li><i class="fas fa-check-circle" style="color: var(--neon-blue); margin-right: 10px;"></i>
+                                Otonom İş Akışları
+                            </li>
+                            <li><i class="fas fa-check-circle" style="color: var(--neon-blue); margin-right: 10px;"></i>
+                                Akıllı Karar Destek
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="hook-visual reveal">
+                        <img src="yapay-zeka-veri-analizi/1.png" alt="Yapay Zeka Entegrasyonu"
+                            style="border-radius: 20px; box-shadow: var(--shadow-lg);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="hook-section bg-gradient-transition-ice">
+            <div class="container">
+                <div class="hook-grid reverse">
+                    <div class="hook-content reveal">
+                        <span class="tag tag-blue">VERİ İÇGÖRÜSÜ</span>
+                        <h2>Kurumsal <br><span class="highlight">Veri Analizi</span></h2>
+                        <p>Üretim, operasyon, kalite ve maliyet verileri çok boyutlu analiz edilerek süreç
+                            performansı
+                            görünür hale getirilir. Eğilimler, sapmalar ve risk noktaları belirlenerek yönetime
+                            somut
+                            aksiyon önerileri sunulur.</p>
+                        <ul class="benefit-list" style="list-style: none; margin-top: 1.5rem;">
+                            <li><i class="fas fa-check-circle" style="color: var(--neon-blue); margin-right: 10px;"></i>
+                                Veriye Dayalı Karar Verme
+                            </li>
+                            <li><i class="fas fa-check-circle" style="color: var(--neon-blue); margin-right: 10px;"></i>
+                                %100 Kontrol
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="hook-visual reveal">
+                        <img src="yapay-zeka-veri-analizi/2.jpg" alt="Kurumsal Veri Analizi"
+                            style="border-radius: 20px; box-shadow: var(--shadow-lg);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="hook-section">
+            <div class="container">
+                <div class="hook-grid">
+                    <div class="hook-content reveal">
+                        <span class="tag tag-blue">DASHBOARD</span>
+                        <h2>Dashboard & <br><span class="highlight">Otomatik Raporlama</span></h2>
+                        <p>Power BI ve benzeri araçlarla yönetim ekranları tasarlanır; tüm metrikler gerçek zamanlı
+                            ve
+                            anlaşılır bir bütünlükte sunulur. Manuel rapor yükü ortadan kaldırılarak süreç
+                            sahiplerine
+                            hızlı karar alma kabiliyeti kazandırılır.</p>
+                        <ul class="benefit-list" style="list-style: none; margin-top: 1.5rem;">
+                            <li><i class="fas fa-check-circle" style="color: var(--neon-blue); margin-right: 10px;"></i>
+                                Takip Edilebilirlik
+                            </li>
+                            <li><i class="fas fa-check-circle" style="color: var(--neon-blue); margin-right: 10px;"></i>
+                                Verimlilik
+                            </li>
+                    </div>
+                    <div class="hook-visual reveal">
+                        <img src="yapay-zeka-veri-analizi/4.jpg" alt="Veri Görselleştirme"
+                            style="border-radius: 20px; box-shadow: var(--shadow-lg);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           12. PROJE KARUSELİ (PROJECT CAROUSEL) - YENİ
+           ========================================================================== -->
+        <section id="project-carousel" class="project-carousel-section">
+            <div class="container">
+                <h2 class="carousel-main-title">Veri ile Yarattığımız Değer</h2>
+                <p class="carousel-subtitle">İşletmenizin potansiyelini ortaya çıkaran, ölçülebilir ve akıllı
+                    çözümler.
+                </p>
+
+                <div class="carousel-wrapper">
+                    <div class="carousel-slide active">
+                        <div class="carousel-text-content">
+                            <span class="carousel-tag">İş Zekası</span>
+                            <h3 class="carousel-slide-title">Veri Ambarı ve İş Zekası Modernizasyonu</h3>
+                            <p class="carousel-description">Tüm kurumsal veriler tek bir platformda toplandı, Power
+                                BI
+                                ile anlık takip ve stratejik karar destek altyapısı kuruldu.</p>
+                            <ul class="carousel-gains-list">
+                                <li>Raporlama süresinde %80 azalma</li>
+                                <li>Gerçek zamanlı KPI takibi</li>
+                                <li>Veri odaklı karar kültürü</li>
+                            </ul>
+                            <a href="blog-veri-ambari.html" class="btn btn-secondary carousel-cta-button">Proje Detayını
+                                İncele →</a>
+                        </div>
+                        <a href="blog-veri-ambari.html" class="carousel-image-container">
+                            <img src="yapay-zeka-veri-analizi/ornek/veri-ambari-bi.jpg" alt="İş Zekası Projesi"
+                                class="carousel-image">
+                        </a>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <div class="carousel-text-content">
+                            <span class="carousel-tag">Veri Analitiği</span>
+                            <h3 class="carousel-slide-title">Müşteri Davranışı Segmentasyonu</h3>
+                            <p class="carousel-description">Müşteri verileri analiz edilerek farklı davranış
+                                grupları
+                                (segmentler) oluşturuldu ve her segmente özel pazarlama stratejileri geliştirildi.
+                            </p>
+                            <ul class="carousel-gains-list">
+                                <li>Pazarlama yatırım verimliliğinde artış</li>
+                                <li>Müşteri sadakatinde yükseliş</li>
+                                <li>Çapraz satış fırsatları</li>
+                            </ul>
+                            <a href="blog-musteri-segmentasyonu.html"
+                                class="btn btn-secondary carousel-cta-button">Proje Detayını İncele →</a>
+                        </div>
+                        <a href="blog-musteri-segmentasyonu.html" class="carousel-image-container">
+                            <img src="yapay-zeka-veri-analizi/ornek/musteri-segmentasyon.jpg"
+                                alt="Veri Analitiği Projesi" class="carousel-image">
+                        </a>
+                    </div>
+                    <!-- Excel Dashboard Slide -->
+                    <div class="carousel-slide">
+                        <div class="carousel-text-content">
+                            <span class="carousel-tag">İş Zekası</span>
+                            <h3 class="carousel-slide-title">Paylaşım Zamanı ve Hedefleme Karar Dashboard'u (Excel)</h3>
+                            <p class="carousel-description">Satış/sipariş verisini saat, gün, il ve demografi
+                                kırılımlarında konsolide ederek paylaşım planını yönetilebilir hale getiren karar
+                                ekranı.</p>
+                            <ul class="carousel-gains-list">
+                                <li>Pik saatler ve performans dilimleri görünür kılındı</li>
+                                <li>Gün bazlı talep dalgalanması kontrol altına alındı</li>
+                                <li>İl bazlı yoğunlaşma ile hedefleme öncelikleri netleşti</li>
+                                <li>Demografik kaynaklı içerik uyumsuzluğu riski azaltıldı</li>
+                            </ul>
+                            <a href="blog-excel-dashboard.html" class="btn btn-secondary carousel-cta-button">Proje
+                                Detayını İncele →</a>
+                        </div>
+                        <a href="blog-excel-dashboard.html" class="carousel-image-container">
+                            <img src="yapay-zeka-veri-analizi/ornek/excel-dashboard.jpg" alt="Excel Dashboard"
+                                class="carousel-image">
+                        </a>
+                    </div>
+                    <!-- Oryantasyon Modülü Slide -->
+                    <div class="carousel-slide">
+                        <div class="carousel-text-content">
+                            <span class="carousel-tag">Yapay Zeka</span>
+                            <h3 class="carousel-slide-title">ERP Eğitim ve Süreç Destek Modülü - Ofis Arkadaşım</h3>
+                            <p class="carousel-description">ERP kullanımına ilişkin bilgiye erişimi standartlaştıran ve
+                                operasyonel süreçleri tek merkezden görünür kılan dijital destek yapısı.</p>
+                            <ul class="carousel-gains-list">
+                                <li>ERP fonksiyonlarına ilişkin bilgi belirsizliği giderildi</li>
+                                <li>Süreç bazlı kullanım standartları görünür hale getirildi</li>
+                                <li>Kullanıcı bağımlı bilgi farklılıkları azaltıldı</li>
+                                <li>Operasyonel akışlarda hata ve gecikme riski düşürüldü</li>
+                            </ul>
+                            <a href="blog-oryantasyon-modulu.html" class="btn btn-secondary carousel-cta-button">Proje
+                                Detayını İncele →</a>
+                        </div>
+                        <a href="blog-oryantasyon-modulu.html" class="carousel-image-container">
+                            <img src="yapay-zeka-veri-analizi/ornek/oryantasyon-modulu.jpg" alt="Oryantasyon Modülü"
+                                class="carousel-image">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="carousel-navigation">
+                    <button class="carousel-arrow prev-arrow">←</button>
+                    <button class="carousel-arrow next-arrow">→</button>
+                </div>
+            </div>
+        </section>
+        <!-- ==========================================================================
+           12. PROJE KARUSELİ SONU
+           ========================================================================== -->
+
+
+        <!-- WHY CHOOSE US (PREMIUM CARDS) -->
+        <section class="padding-y" style="background: var(--bg-tertiary);">
+            <div class="container">
+                <div class="section-title text-center">
+                    <span class="tag tag-blue">NEDEN BİZ?</span>
+                    <h2>Neden Yapay Zeka ve Veri Analizinde <br><span class="highlight">Bizi Seçmelisiniz?</span></h2>
+                </div>
+                <div class="tab-grid" style="margin-top: 50px;">
+                    <div class="sub-service-card" style="height: auto;">
+                        <div class="ss-icon"><i class="fas fa-microchip"></i></div>
+                        <h4>Stratejik Yaklaşım</h4>
+                        <p>Teknolojiyi bir amaç değil, stratejik bir araç olarak görüyor; veri projelerinizi iş
+                            hedeflerinize hizmet edecek şekilde tasarlıyoruz.</p>
+                    </div>
+                    <div class="sub-service-card" style="height: auto;">
+                        <div class="ss-icon"><i class="fas fa-chart-pie"></i></div>
+                        <h4>Gelişmiş Analitik</h4>
+                        <p>Makine öğrenimi ve ileri analitik konularında uzman ekibimizle, verilerinizdeki gizli
+                            potansiyeli ortaya çıkarıyoruz.</p>
+                    </div>
+                    <div class="sub-service-card" style="height: auto;">
+                        <div class="ss-icon"><i class="fas fa-layer-group"></i></div>
+                        <h4>Ölçeklenebilir Çözümler</h4>
+                        <p>Kurumunuza özel, ölçeklenebilir ve geleceğe dönük veri ve yapay zeka çözümleri sunarak
+                            rekabet avantajı sağlıyoruz.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA SECTION -->
+        <section class="contact-cta"
+            style="margin-top: 0; background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 50%, #3B82F6 100%) !important; color: white !important;">
+            <div class="container text-center">
+                <h2 style="color: white !important;">Veriye Dayalı Kararlar Almaya Hazır Mısınız?</h2>
+                <p style="color: white !important;">İşletmenizin veri potansiyelini ortaya çıkaracak yapay zeka ve
+                    analitik çözümlerimiz hakkında detaylı
+                    bilgi ve teklif almak için bize ulaşın.</p>
+                <a href="iletisim.html" class="btn btn-mega-primary" style="margin-top: 20px;">
+                    <i class="fas fa-paper-plane"></i> Hemen İletişime Geçin
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer style="background: var(--footer-bg); padding: 2rem 0; text-align: center; color: var(--footer-text);">
+        <p>&copy; 2025 Agile Çözüm. Tüm Hakları Saklıdır.</p>
+        <div style="margin-top: 1rem; font-size: 1.5rem;">
+            <a href="https://www.linkedin.com/in/agile-%C3%A7%C3%B6z%C3%BCm/" target="_blank"
+                style="color: inherit; margin: 0 10px; transition: color 0.3s;"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.instagram.com/agilecozum/" target="_blank"
+                style="color: inherit; margin: 0 10px; transition: color 0.3s;"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+
+
+    <link rel="stylesheet" href="chatbot.css">
+    <script src="theme-toggle.js"></script>
+    <script src="script.js?v=2"></script>
+    <script src="chatbot.js"></script>
+
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close-button">&times;</span>
+        <img class="modal-content" id="modalImage" src="" alt="Full Screen Image">
+    </div>
+</body>
+
+</html>

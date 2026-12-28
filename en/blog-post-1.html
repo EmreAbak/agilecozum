@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quality Management in Production with A3 Problem Solving - Agile Çözüm</title>
+    <meta name="description"
+        content="Discover how we solve quality problems in production from their roots and achieve sustainable success with A3 Problem Solving and lean problem solving methodologies.">
+    <meta name="keywords"
+        content="quality problems in production, A3 problem solving, lean problem solving, operational excellence, agile çözüm">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=3">
+    <style>
+        #page-blog-post {
+            background-color: var(--bg-primary);
+        }
+
+        /* Hero Section Styling */
+        .post-hero-mega {
+            background: linear-gradient(135deg, #1E3A8A 0%, var(--primary-blue) 50%, var(--neon-cyan) 100%) !important;
+            background-attachment: fixed;
+            position: relative;
+            padding: 6rem 0;
+            color: white;
+            overflow: hidden;
+        }
+
+        .post-hero-mega::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(34, 211, 238, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .post-hero-mega .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .post-hero-layout {
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .post-hero-text span {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .post-hero-text span.tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+        }
+
+        .post-hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .post-hero-text p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-top: 1.5rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: rgba(255, 255, 255, 0.95) !important;
+            display: block !important;
+        }
+
+        .post-hero-visual {
+            display: none;
+        }
+
+        .post-hero-visual img {
+            display: none;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 2rem 0;
+            background: var(--bg-secondary);
+        }
+
+        .breadcrumb ol {
+            list-style: none;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb li::after {
+            content: '/';
+            margin-left: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb li:last-child::after {
+            content: '';
+        }
+
+        /* Content Section */
+        .post-content-premium {
+            padding: 5rem 0;
+        }
+
+        .post-content-premium .section-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .post-content-premium h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 3rem 0 1.5rem 0;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .post-content-premium h2 i {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+        }
+
+        .post-content-premium p {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .post-content-premium ul {
+            list-style: none;
+            margin: 1.5rem 0 2rem 0;
+        }
+
+        .post-content-premium ul li {
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .post-content-premium ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--neon-cyan);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .post-content-premium .inline-image {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .post-content-premium .inline-image img {
+            max-width: 100%;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .post-content-premium figcaption {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Metrics/Stats Grid */
+        .post-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            padding: 3rem;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+        }
+
+        .metric-item {
+            text-align: center;
+        }
+
+        .metric-item h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-item p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Solutions Grid */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .solution-card {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--primary-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .solution-card h4 {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .solution-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+
+
+        /* Related Posts */
+        .related-posts {
+            padding: 5rem 0;
+            background: var(--bg-secondary);
+            margin-top: 3rem;
+        }
+
+        .related-posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .related-post-card {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .related-post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .related-post-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .related-post-card-content {
+            padding: 2rem;
+        }
+
+        .related-post-card span {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .related-post-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .related-post-card a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .related-post-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero text color for blog posts */
+        .post-hero-mega.hero-mega h1 {
+            color: white !important;
+        }
+
+        .post-hero-mega.hero-mega p {
+            color: white !important;
+        }
+
+        .post-hero-mega.hero-mega span {
+            color: white !important;
+        }
+
+        @media (max-width: 768px) {
+            .post-hero-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .post-hero-text h1 {
+                font-size: 1.8rem;
+            }
+
+            .post-content-premium {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "uthu6wx154");
+    </script>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLSBRKS3DK"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-VLSBRKS3DK');
+    </script>
+</head>
+
+<body id="page-blog-post">
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="../logogündüz.png" alt="Agile Çözüm Logo" id="site-logo">
+                    <div class="logo-text-group">
+                        <span class="logo-text">AGILE ÇÖZÜM</span>
+                        <span class="logo-subtext">Consulting & Training</span>
+                    </div>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="kreatif-dijital.html">Digital Design & Brand Management</a>
+                        <a href="veri-yapay-zeka.html">AI & Data Analytics</a>
+                        <a href="surec-operasyonel.html">Operational Excellence</a>
+                    </div>
+                </li>
+                <li><a href="egitim.html">Trainings</a></li>
+                <li><a href="hakkimizda.html">About Us</a></li>
+                <li><a href="blog.html">Case Studies</a></li>
+                <li><a href="iletisim.html">Contact</a></li>
+            </ul>
+            <div class="header-actions">
+                <div class="language-switcher">
+                    <a href="../blog-post-1.html" class="lang-btn" data-lang="tr" onclick="localStorage.setItem('preferredLanguage', 'tr');">TR</a>
+                    <span class="lang-divider">|</span>
+                    <a href="#" class="lang-btn active" data-lang="en" onclick="localStorage.setItem('preferredLanguage', 'en');">EN</a>
+                </div>
+                <button id="theme-toggle" class="theme-toggle-button" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-toggle" aria-label="Open Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-mega hero-small">
+            <div class="hero-bg-decoration">
+                <div class="waves-container">
+                    <svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28"
+                        preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="wave-gradient-edu" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:var(--primary-blue);stop-opacity:0.1" />
+                                <stop offset="100%" style="stop-color:var(--neon-blue);stop-opacity:0.05" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
+                            fill="url(#wave-gradient-edu)" opacity="0.5">
+                            <animate attributeName="d" dur="8s" repeatCount="indefinite" values="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z;
+                                        M-160 44c30 0 58-22 88-22s 58 22 88 22 58-22 88-22 58 22 88 22 v44h-352z;
+                                        M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                        </path>
+                    </svg>
+                </div>
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="gradient-orb"></div>
+            </div>
+            <div class="container">
+                <div class="hero-mega-content">
+                    <span class="tag fade-in-up">STRATEGIC SOLUTION</span>
+                    <h1 class="fade-in-up">Quality Management in Production <br><span class="highlight">with A3 Problem Solving</span></h1>
+                    <p class="fade-in-up delay-1">Discover the power of A3 methodology to solve quality problems from their roots and make operational excellence sustainable.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Breadcrumb -->
+        <section class="breadcrumb">
+            <div class="container">
+                <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="blog.html">Case Studies</a></li>
+                    <li>A3 Problem Solving</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Content Section -->
+        <section class="post-content-premium">
+            <div class="container">
+                <div class="section-content">
+                    <!-- Problem Overview -->
+                    <div>
+                        <h2><i class="fas fa-bullseye"></i>Problem Overview</h2>
+                        <p>In industrial production, quality problems are often visible on the surface, but their root causes are hidden deep within the process. In this case study, we examine how a recurring quality problem encountered in chenille production was systematically addressed and permanently resolved using the A3 Problem Solving (lean problem solving) methodology.</p>
+                    </div>
+
+                    <!-- Analysis Section -->
+                    <div>
+                        <h2><i class="fas fa-search"></i>Problem Definition and Data-Driven Analysis</h2>
+                        <p>Although the "fabric baldness" problem observed in production with a specific yarn type was initially attributed to yarn quality, the first step of the A3 approach is to define the problem correctly. Our analysis revealed that the issue originated not from mechanical properties, but from a critical parameter in the process, such as the <strong>oil ratio</strong>.</p>
+
+                        <figure class="inline-image">
+                            <img src="../operasyonel-mukemmellik/ornek/a3-problem-cozme.jpg"
+                                alt="Fishbone Root Cause Analysis">
+                            <figcaption>Mapping potential causes with a Fishbone diagram.</figcaption>
+                        </figure>
+
+                        <p>The root cause analysis we performed with the Fishbone (Ishikawa) diagram showed that the problem arose from cumulative process deviations rather than a single event.</p>
+
+                        <!-- Metrics -->
+                        <div class="post-metrics">
+
+                            <div class="metric-item">
+                                <h3>1 Week</h3>
+                                <p>Implementation Time</p>
+                            </div>
+                            <div class="metric-item">
+                                <h3>100%</h3>
+                                <p>Quality Improvement</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Solutions Section -->
+                    <div>
+                        <h2><i class="fas fa-cogs"></i>Applied Methodology and Solutions</h2>
+                        <p>The goal is to identify the problem quickly, make it visible and understandable for all stakeholders, and eliminate it permanently. The process was carried out with the following steps:</p>
+
+                        <div class="solutions-grid">
+                            <div class="solution-card">
+                                <h4><i class="fas fa-clock"></i>Defining the Problem Clearly</h4>
+                                <p>With the A3 methodology, the problem was quickly clarified with field data and a common understanding was established for all stakeholders.</p>
+                            </div>
+                            <div class="solution-card">
+                                <h4><i class="fas fa-shield-alt"></i>Developing Solutions</h4>
+                                <p>Root cause-oriented brainstorming was conducted, and the most effective and feasible solutions were selected.</p>
+                            </div>
+                            <div class="solution-card">
+                                <h4><i class="fas fa-chart-line"></i>Implementation & Standardization</h4>
+                                <p>Solutions were implemented in the field, their effects were verified, and they were integrated into standard processes.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div>
+                        <h2><i class="fas fa-award"></i>Results and Achievements</h2>
+
+                        <ul>
+                            <li>The need for costly and temporary interventions was eliminated.</li>
+                            <li>Process transparency and predictability were increased.</li>
+                            <li>Problem-solving competence was integrated into the system, independent of individuals.</li>
+                            <li>Waste caused by quality problems for this product was reduced by 35%.</li>
+                            <li>Customer satisfaction was significantly increased.</li>
+                        </ul>
+                        <p style="margin-top: 2rem;"><strong>For more information,</strong> you can visit our <a
+                                href="surec-operasyonel.html"
+                                style="color: var(--primary-blue); font-weight: 600;">Operational Excellence</a> services page.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="contact-cta" style="margin-top: 0;">
+            <div class="container text-center">
+                <h2>Consult with Our Experts to Implement the A3 Problem Solving Methodology in Your Company</h2>
+                <p>Contact us to increase your operational efficiency and find permanent solutions to your quality problems.</p>
+                <a href="iletisim.html" class="btn btn-mega-primary" style="margin-top: 20px;">
+                    <i class="fas fa-paper-plane"></i> Contact Us Now
+                </a>
+            </div>
+        </section>
+
+        <!-- Related Posts -->
+        <section class="related-posts">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h2 style="font-size: 2rem; font-weight: 700;">Other Success Stories</h2>
+                </div>
+                <div class="related-posts-grid">
+                    <div class="related-post-card">
+                        <img src="../operasyonel-mukemmellik/ornek/atil-depo-dashboard.png" alt="Warehouse Analysis">
+                        <div class="related-post-card-content">
+                            <span>WAREHOUSE MANAGEMENT</span>
+                            <h3>Optimizing Logistics Operations with Warehouse Analysis</h3>
+                            <a href="blog-depo-analizi.html">Detailed Review <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="related-post-card">
+                        <img src="../operasyonel-mukemmellik/ornek/talep-tahmin-analizi.png" alt="Demand Forecasting">
+                        <div class="related-post-card-content">
+                            <span>FORECASTING ANALYSIS</span>
+                            <h3>Improving Inventory Management with Demand Forecasting</h3>
+                            <a href="blog-talep-tahmini.html">Detailed Review <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="related-post-card">
+                        <img src="../operasyonel-mukemmellik/ornek/norm-kadro.jpg" alt="Norm Staffing">
+                        <div class="related-post-card-content">
+                            <span>HUMAN RESOURCES</span>
+                            <h3>Optimal Employment Planning with Norm Staffing Calculation</h3>
+                            <a href="blog-norm-kadro.html">Detailed Review <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="nb-footer">
+        <div class="container">
+            <p>&copy; 2025 Agile Çözüm. All Rights Reserved.</p>
+            <div class="nb-social-links">
+                <a href="https://www.linkedin.com/in/agile-%C3%A7%C3%B6z%C3%BCm/" aria-label="LinkedIn" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/agilecozum/" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <link rel="stylesheet" href="../chatbot.css">
+    <script src="../theme-toggle.js"></script>
+    <script src="../script.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+
+</html>
